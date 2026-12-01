@@ -1428,6 +1428,13 @@ body.ntklocked{overflow:hidden}
 .nbcard.nbgap{box-shadow:0 0 0 2px #d93025 inset;background:#fff7f6}.nbgapl{background:#fdecea;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px}.nbgapl ul{margin:4px 0 6px 18px;padding:0}.nbgapl b{color:#b3261e}.nbgapf{padding:6px 10px;border-radius:10px;background:#fdecea}
 .todoblk.urgent{border-color:#d93025;background:#fff4f3}.todoblk.urgent .todoblk-h b{color:#b3261e}.wurgent{background:#fdecea;border:1.5px solid #d93025;border-radius:12px;padding:10px 14px;margin:10px 0}.wurgent b{color:#b3261e}.wurgent ul{margin:6px 0 0 18px;padding:0}.wurgent li{margin:3px 0}
 
+
+.meguide{display:grid;gap:4px;background:#ecfdf5;border:1px solid #86efac;color:#14532d;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.5}
+.mestamp{display:block;font-size:11.5px;color:#64748b;margin-top:2px;font-weight:500}.meshare{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.04);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px}
+.mecol{display:grid;gap:6px}.mecol .meph{margin:0;display:grid;gap:2px}.mecol .meph img{width:100%;height:150px;object-fit:cover;border-radius:8px}.mecol figcaption{font-size:11px;color:#64748b}
+.mep-st{font-size:7.5pt;color:#444}.mep-colwrap{break-before:page;page-break-before:always}.mep-col{display:grid;gap:2mm}.mep-col figure{margin:0;break-inside:avoid}.mep-col img{width:100%;object-fit:cover;border:1px solid #999;display:block}.mep-col figcaption{font-size:7.5pt;text-align:center}
+
+.mwglist{display:grid;gap:6px;max-height:46vh;overflow:auto;margin-top:8px}.mwgrow{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px;cursor:pointer}.mwgrow span{display:grid;gap:2px}.mwgrow small{color:#64748b}.mwgrow.dim{opacity:.55}
 /* 10.8 M&E Tools */
 .mecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
 .mecard{display:grid;gap:2px;text-align:left;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;cursor:pointer;font:inherit}
@@ -2180,8 +2187,8 @@ body.ntklocked{overflow:hidden}
 
 <script>
 /* Version information. Update CURRENT each time a new version is released. */
-const MIN_SERVER = '10.8'; // oldest Code.gs this page works with
-const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'10.8', date:'November 30, 2026' } };
+const MIN_SERVER = '10.9'; // oldest Code.gs this page works with
+const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'10.9', date:'December 1, 2026' } };
 function verLine(server){
   const old = server && (server.indexOf('older') > -1 || parseFloat(server) < parseFloat(MIN_SERVER));
   const s = server ? ' Server '+server+('.') : '';
@@ -6016,7 +6023,7 @@ const NOTE_FIELDS = [
   ['resources','Learning resources used'],['integration','Opportunities for integration'],['assessment','Formative assessment'],
   ['management','Classroom management and learning environment'],['strengths','Strengths observed'],['improve','Areas for improvement'],['forward','Ways forward and recommendations']
 ];
-const MWA_FOCUS = ['Cleanliness of the classroom','Cleanliness of school grounds and areas','Learners\u2019 behavior and discipline','Teacher\u2019s behavior and professionalism','Classroom management and routines','Learner attendance and punctuality','Teacher attendance and punctuality','Safety and security','Health, nutrition, and hygiene','Bulletin boards and learning displays','Use of learning resources','Flag ceremony and school programs','Others'];
+const MWA_FOCUS = ['Cleanliness of the classroom','Cleanliness of school grounds and areas','Learners\u2019 behavior and discipline','Teacher\u2019s behavior and professionalism','Classroom management and routines','Learner attendance and punctuality','Teacher attendance and punctuality','Safety and security','Health, nutrition, and hygiene','Bulletin boards and learning displays','Use of learning resources','Flag ceremony and school programs','Lesson planning and preparation (LPT and PPT)','Others'];
 const OTYPE = { epmcf:'ePMCF Classroom Observation', mwa:'PMCF MWA (Monitoring by Walking Around)' };
 function otype(o){ return ((o||{}).data||{}).type === 'mwa' ? 'mwa' : 'epmcf'; }
 const OBS_STATUS = { Draft:'Draft, only you can see it', Sent:'Sent to teacher, waiting for her review and signature', TeacherSigned:'Signed by teacher, waiting for your signature', Completed:'Completed and signed by both' };
@@ -6078,7 +6085,7 @@ function obsHome(){
   const tile = (icon, title, sub, fn, cls) => `<button class="otile ${cls||''}" onclick="${fn}"><span class="oico">${icon}</span><b>${title}</b><small>${sub}</small></button>`;
   $('viewObs').innerHTML = `
     <div class="ohero"><div><h2>Observations</h2><p>${head?'Classroom observations (ePMCF) and Monitoring by Walking Around (PMCF MWA). Your target is 2 observations every school day you are in school.':admin?'View completed observations and print the reports.':'Your observations from the School Head. Review, comment on the agreement, and sign.'}</p></div>
-      ${head?`<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><button class="btn big sun" onclick="obsChooser()">\u002B New observation</button><button class="btn ghost small" onclick="cmtOpen()">📋 LPT and PPT comments (for the MWA)</button></div>`:''}</div>
+      ${head?`<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><button class="btn big sun" onclick="obsChooser()">\u002B New observation</button><button class="btn ghost small" onclick="mwgOpen()">✨ Draft MWA from the LPT</button>${mwgDrafts().length ? `<button class="btn ghost small" onclick="mwgApproveAll()">✔ Approve all ${mwgDrafts().length} TALA drafts</button>` : ''}<button class="btn ghost small" onclick="cmtOpen()">📋 LPT and PPT comments (for the MWA)</button></div>`:''}</div>
     ${head?`<div class="otiles">
       ${tile('\u2637','Observation calendar', q.lack ? q.lack+' observation'+(q.lack>1?'s':'')+' lacking this term' : 'On target this term', 'openCal()', q.lack?'warn':'good')}
       ${lastDraft?tile('\u270E','Continue draft',esc(lastDraft.teacherName||(otype(lastDraft)==='mwa'?'MWA visit':'Untitled draft'))+(lastDraft.date?', '+esc(dShort(lastDraft.date)):''),`obsOpen('${esc(lastDraft.id)}')`,'hl'):''}
@@ -6236,7 +6243,7 @@ async function addFocus(){
 function mwaEditor(){
   const o = OBS.cur, d = o.data, it = (d.inc = d.inc && d.inc.length ? d.inc : [{}])[0], tw = findTermWeek(o.date);
   $('viewObs').innerHTML = `
-    <div class="trk-head"><div><span class="ktag mwa">PMCF MWA</span><h2>Monitoring by Walking Around</h2><p>For things outside lesson delivery: cleanliness, behavior, safety, routines, and more. ${OBS_STATUS.Draft}.</p></div>
+    <div class="trk-head"><div><span class="ktag mwa">PMCF MWA</span><h2>Monitoring by Walking Around</h2><p>For things outside lesson delivery: cleanliness, behavior, safety, routines, and more. ${OBS_STATUS.Draft}.</p>${d.gen==='lpt' ? `<div class="meguide"><b>✨ TALA drafted this MWA from the LPT${d.srcLabel ? ' of '+esc(d.srcLabel) : ''}.</b><span>Read each box and edit what you need. When it is right, tap <b>Lock and send to teacher</b>. That is your approval, and it then serves as your observation.</span></div>` : ''}</div>
       <div class="head-actions"><button class="btn ghost" onclick="cmtOpen(($('oTeacher')&&$('oTeacher').value)||OBS.cur.teacherEmail)">📋 LPT and PPT comments</button><button class="btn ghost" onclick="obsBack()">Back to list</button></div></div>
     <div class="autosave" id="oAuto">${obsPending(o.id)||obsWip(o.id)?'<span class="unsynced">Saved on this device, not yet synced</span>':'Autosave is on. Your notes are saved on this device as you type.'}</div>
     <div class="obs-main">
@@ -6272,6 +6279,63 @@ function mwaEditor(){
     </div>`;
   startAutosave();
 }
+/* ===== 10.9: TALA drafts a PMCF MWA from each submitted LPT. One row, one focus. The School Head reads, edits, then locks to approve. ===== */
+const MWA_LPT_FOCUS = 'Lesson planning and preparation (LPT and PPT)';
+const MWG = { term:'', week:'', date:'', pick:{} };
+function mwgGrade(g){ g = String(g||''); return /^\d+$/.test(g) ? 'Grade '+g : /^k/i.test(g) ? 'Kindergarten' : g; }
+function mwgWhen(v){ v = String(v||''); return v ? fmtLong(v.slice(0,10)) + (v.length > 15 ? ' at '+fmtTime(v.slice(11,16)) : '') : ''; }
+function mwgHas(e){ return (OBS.list||[]).some(o => otype(o)==='mwa' && ((o.data||{}).src===e.id)); }
+function mwgEntries(term, week){ const test = DATA.testEmails||[]; return (DATA.entries||[]).filter(e => String(e.term)===String(term) && String(e.week)===String(week) && test.indexOf(e.email) < 0 && filesOf(e).some(f => f.K==='LPT' && f.d.link)).sort((a,b) => String(a.teacher).localeCompare(String(b.teacher)) || String(a.subject).localeCompare(String(b.subject))); }
+// reads the entry: what was submitted, when, how complete, and how it went through checking
+function mwgFacts(e){ const F = filesOf(e), up = d => d.link && d.validation!=='Invalid', ret = d => (d.history||[]).filter(h => /^Validated, (Returned|Invalid)/.test(h.event)).length;
+  const side = K => { const L = F.filter(f => f.K===K), U = L.filter(f => up(f.d)), late = U.filter(f => f.d.upLate && f.d.upLate.late), first = U.map(f => String(f.d.firstUpload||'')).filter(Boolean).sort()[0] || '';
+    const rems = []; L.forEach(f => (f.d.history||[]).filter(h => /^Validated, (Returned|Invalid)/.test(h.event) && h.remarks).forEach(h => rems.push({ on:h.on, t:h.remarks })));
+    return { L, U, n:L.length, up:U.length, late, first, ret:L.reduce((a,f) => a+ret(f.d), 0), returned:U.filter(f => f.d.validation==='Returned').length, approved:U.filter(f => f.d.validation==='Approved').length, pending:U.filter(f => f.d.validation==='Pending').length, rem: rems.sort((a,b) => String(a.on).localeCompare(String(b.on))).pop() }; };
+  const lc = e.lc || null, comp = lc && lc.competencies ? String(lc.competencies).split(/\n/).map(x => x.trim()).filter(Boolean)[0] || '' : '', objs = lc ? (lc.objectives||[]).filter(x => String(x||'').trim()) : [];
+  const cut = t => String(t||'').replace(/[\s.;:,]+$/, ''); return { L:side('LPT'), P:side('PPT'), cut, comp: cut(comp.length > 240 ? comp.slice(0, 237) : comp), objs, gen: lc && lc.general ? String(lc.general).trim() : '' }; }
+function mwgDraft(e, date){ const x = mwgFacts(e), L = x.L, P = x.P, gr = mwgGrade(e.grade), wk = 'Term '+e.term+' Week '+e.week, files = L.n + P.n, upN = L.up + P.up;
+  const late = L.late.length + P.late.length, complete = L.up===L.n && P.up===P.n, approved = complete && L.approved===L.n && P.approved===P.n, returnedNow = L.returned + P.returned, retAll = L.ret + P.ret;
+  const good = complete && !late && !returnedNow, lateTxt = S => S.late.length ? S.late.map(f => f.d.upLate.text).filter((v, i, a) => a.indexOf(v)===i).join('; ') : '';
+  const sit = [];
+  sit.push(`${e.teacher} submitted the LPT for ${gr}, ${e.subject}, ${wk}${L.first ? ' on '+mwgWhen(L.first) : ''}${L.late.length ? ', late ('+lateTxt(L)+')' : L.first && L.L.some(f => f.d.upLate) ? ', on time' : ''}.`);
+  sit.push(P.up ? `The PPT was uploaded${P.first ? ' on '+mwgWhen(P.first) : ''}${P.late.length ? ', late ('+lateTxt(P)+')' : P.L.some(f => f.d.upLate) ? ', on time' : ''}.` : 'The PPT is not yet uploaded.');
+  const ss = [L, P].map((S, i) => S.n > 1 ? `${S.up} of ${S.n} ${i ? 'PPT' : 'LPT'} session files` : '').filter(Boolean); if (ss.length) sit.push(ss.join(' and ')+' '+(ss.length > 1 || (ss[0] && !/^1 of/.test(ss[0])) ? 'are' : 'is')+' uploaded.');
+  sit.push(x.comp ? `The LPT targets the competency "${x.comp}"${x.objs.length ? ', with '+x.objs.length+' session objective'+(x.objs.length===1?'':'s')+' written' : ', but the session objectives were not found'}.` : 'TALA could not read the competency and the objectives from the LPT file.');
+  if (retAll) sit.push(`The files were returned ${retAll} time${retAll===1?'':'s'} for revision${(L.rem||P.rem) ? ', with the remark "'+x.cut(String((L.rem||P.rem).t).slice(0, 200))+'"' : ''}.`);
+  const task = 'Reviewed the LPT and PPT for the content, the alignment to the competency and the objectives, the completeness of the files, and the timeliness of the submission' + (good ? ', then validated the files.' : ', then gave remarks and reminded the teacher to upload the complete files a day before each session.');
+  const act = []; if (good) act.push('Submitted a complete LPT and PPT'+(late ? '' : ' on time')+(x.comp ? ', with the competency and the session objectives written' : '')+'.');
+  else { if (retAll && !returnedNow) act.push('Revised the files based on the remarks and uploaded them again.'); if (returnedNow) act.push(returnedNow+' file'+(returnedNow===1?' is':'s are')+' returned and waiting for the revision of the teacher.');
+    if (!complete) act.push('Uploaded '+upN+' of '+files+' files; '+(files-upN)+' '+(files-upN===1?'is':'are')+' not yet uploaded.'); if (late && complete && !returnedNow) act.push('Uploaded the complete files, but after the due date.'); }
+  const res = approved ? 'The LPT and PPT for the week are complete and approved.' : `${upN} of ${files} files are uploaded${L.approved+P.approved ? ', '+(L.approved+P.approved)+' approved' : ''}${L.pending+P.pending ? ', '+(L.pending+P.pending)+' waiting for validation' : ''}${returnedNow ? ', '+returnedNow+' returned' : ''}.`;
+  const cons = good ? 'The lessons for the week are prepared ahead and aligned to the competency, so the learners receive complete and planned instruction.' : 'Late or incomplete files leave less time to check and prepare the lessons, which may affect the delivery of the competency to the learners.';
+  const agree = good ? 'The teacher will sustain the timely and complete submission of the LPT and PPT a day before each session.' : 'The teacher will upload the complete LPT and PPT a day before each session and act on the remarks within the day they are given.';
+  const low = [`${gr}, ${e.subject}, ${wk}.`].concat(L.L.concat(P.L).map(f => `${f.label}: ${f.d.link ? 'uploaded '+mwgWhen(f.d.firstUpload)+(f.d.uploads > 1 ? ', '+f.d.uploads+' uploads' : '')+(f.d.upLate ? ', '+f.d.upLate.text : '')+', '+(f.d.validation||'Pending') : 'not uploaded'}.`)).concat(x.comp ? ['Competency: '+x.comp] : []).concat(x.objs.map((o, i) => 'Objective '+(i+1)+': '+String(o).slice(0, 200)));
+  const tw = findTermWeek(date);
+  return { id:'O'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36), status:'Draft', teacherEmail:e.email, teacherName:e.teacher, date, term:tw.term, week:tw.week, grade:'', subject:MWA_LPT_FOCUS,
+    data:{ type:'mwa', gen:'lpt', src:e.id, srcLabel:`${gr}, ${e.subject}, ${wk}`, focus:MWA_LPT_FOCUS, place:`${gr}, ${e.subject} (LPT and PPT, ${wk})`, notes:{ low: low.join('\n') }, ind:{}, open:{},
+      inc:[{ situation: sit.join(' '), task, action: act.join(' '), result: res, consequence: cons, agreement: agree, timeline: addDays(date, 7) }] } }; }
+async function mwgOpen(){ if (!(await ensureData())) return toast('TALA could not load the LPT records right now.'); const tw = findTermWeek(todayPH());
+  MWG.term = MWG.term || tw.term || OBS.term || '1'; MWG.week = MWG.week || tw.week || '1'; MWG.date = MWG.date || todayPH(); MWG.pick = {}; mwgDrawModal(); }
+function mwgDrawModal(){ const L = mwgEntries(MWG.term, MWG.week), fresh = L.filter(e => !mwgHas(e)); if (!Object.keys(MWG.pick).length) fresh.forEach(e => MWG.pick[e.id] = true);
+  const n = fresh.filter(e => MWG.pick[e.id]).length;
+  stfModal(`<h3>✨ Draft MWA from the LPT</h3><p class="sub">TALA writes one MWA for each submitted LPT, with one row and one focus: <b>${esc(MWA_LPT_FOCUS)}</b>. It reads the content of the LPT (competency and objectives), when the LPT and PPT were submitted, and how complete they are. You read and edit each draft, then lock it to approve. It then serves as your observation and prints with the weekly MWA.</p>
+    <div class="row2" style="gap:8px"><label class="field">LPT of<select onchange="MWG.term=this.value;MWG.pick={};mwgDrawModal()">${['1','2','3'].map(t => `<option value="${t}" ${t===String(MWG.term)?'selected':''}>Term ${t}</option>`).join('')}</select></label>
+      <label class="field">Week<select onchange="MWG.week=this.value;MWG.pick={};mwgDrawModal()">${Array.from({length:12}, (_, i) => String(i+1)).map(w => `<option value="${w}" ${w===String(MWG.week)?'selected':''}>Week ${w}</option>`).join('')}</select></label>
+      <label class="field">Date of the MWA<input type="date" value="${esc(MWG.date)}" onchange="MWG.date=this.value"></label></div>
+    <div class="mwglist">${L.map(e => { const has = mwgHas(e), x = mwgFacts(e), late = x.L.late.length + x.P.late.length, miss = (x.L.n - x.L.up) + (x.P.n - x.P.up);
+      return `<label class="mwgrow ${has?'dim':''}"><input type="checkbox" ${has ? 'disabled' : MWG.pick[e.id] ? 'checked' : ''} onchange="MWG.pick['${esc(e.id)}']=this.checked;mwgDrawModal()"><span><b>${esc(e.teacher)}</b> · ${esc(mwgGrade(e.grade))}, ${esc(e.subject)}<small>${has ? 'Already drafted' : [x.P.up ? 'LPT and PPT' : 'LPT only, no PPT yet', late ? late+' late' : 'on time', miss ? miss+' file'+(miss===1?'':'s')+' missing' : 'complete', x.comp ? 'competency read' : 'competency not read'].join(', ')}</small></span></label>`; }).join('') || `<p class="hint">No LPT submitted for Term ${esc(MWG.term)} Week ${esc(MWG.week)} yet.</p>`}</div>
+    <div class="head-actions" style="margin-top:10px"><button class="btn" ${n ? '' : 'disabled'} onclick="mwgMake()">Create ${n} MWA draft${n===1?'':'s'}</button><button class="btn ghost" onclick="closeModal('stfModal')">Cancel</button></div>`); }
+async function mwgMake(){ if (!MWG.date) return toast('Choose the date of the MWA.'); const L = mwgEntries(MWG.term, MWG.week).filter(e => MWG.pick[e.id] && !mwgHas(e)); if (!L.length) return;
+  closeModal('stfModal'); let ok = 0; loading(true, 'Writing the MWA drafts...');
+  try{ for (const e of L){ const o = mwgDraft(e, MWG.date); try{ const r = await api('obsSave', { obs:{ id:o.id, teacherEmail:o.teacherEmail, date:o.date, term:o.term, week:o.week, grade:'', subject:o.subject, data:o.data } }); OBS.list.push(r); ok++; }catch(x){ handleErr(x); break; } await wait(30); } }
+  finally { loading(false); obsLocalSave(); }
+  OBS.kind = 'mwa'; OBS.status = 'Draft'; obsHome(); toast(ok ? ok+' MWA draft'+(ok===1?' is':'s are')+' ready. Open each one, edit it, then lock it to approve.' : 'No draft was made.'); }
+// approve many at once: the drafts TALA wrote and you already read
+function mwgDrafts(){ return (OBS.list||[]).filter(o => otype(o)==='mwa' && o.status==='Draft' && (o.data||{}).gen==='lpt'); }
+async function mwgApproveAll(){ const L = mwgDrafts(); if (!L.length) return;
+  if (!confirm('Approve and lock all '+L.length+' MWA drafts that TALA wrote from the LPT? Each one is sent to the teacher for her signature. Open a draft first if you want to edit it.')) return;
+  let ok = 0; loading(true, 'Approving the MWA drafts...'); try{ for (const o of L){ try{ await api('obsLock', { id:o.id }); ok++; }catch(x){ handleErr(x); break; } } } finally { loading(false); }
+  toast(ok+' MWA approved and sent to the teachers.'); OBS.status = ''; obsRefresh().then(() => obsHome()).catch(() => obsHome()); }
 function obsBack(){ if (OBS.cur && OBS.cur.status==='Draft' && $('oTeacher')) obsAutosave(true); obsHome(); obsRefresh(); }
 /* Autosave: every change is kept on this device right away, then sent to the server quietly */
 let AUTO = { t:null, srv:null, dirty:false };
@@ -12747,14 +12811,14 @@ async function meRecord(){ const v = $('viewPir'), tabs = pirDecks().map(([k,l])
 function meTabs(){ return pirDecks().map(([k,l]) => `<button class="${PIR.mode===k?'on':''}" onclick="openPir('${k}')">${l}</button>`).join(''); }
 function meDraw(){ const v = $('viewPir'), head = USER.role==='head', T = ME_TOOLS.find(t => t.k===ME.tool);
   const top = `<div class="ktabs" style="margin-top:0">${meTabs()}</div>
-    <div class="trk-head"><div><h2>${T.icon} M&E Tools</h2><p>${head ? 'Choose a tool, then a class. Save a draft anytime. Save and lock when done, so the examiner and the adviser can see and print the result.' : 'Your locked monitoring results. Only the results for your own class are shown.'}</p></div>
+    <div class="trk-head"><div><h2>${T.icon} M&E Tools</h2><p>${head ? 'Choose a tool, then a class. Save a draft anytime. Save and lock when done, so the examiner and the adviser can see and print the result.' : 'The monitoring of your own class. You can answer a draft the School Head shared with you, and see and print the final result.'}</p></div>
       <div class="head-actions"><select onchange="ME.tool=this.value;ME.cls='';meDraw()">${ME_TOOLS.map(t => `<option value="${t.k}" ${t.k===ME.tool?'selected':''}>${t.name}</option>`).join('')}</select>
       <select onchange="ME.term=this.value;ME.cls='';meDraw()">${['1','2','3'].map(t => `<option value="${t}" ${t===ME.term?'selected':''}>Term ${t}</option>`).join('')}</select>
       <button class="btn ghost" onclick="meEmptyAsk()">🖨 Print empty tool</button>${head ? '<button class="btn ghost" onclick="mePrintSchool()">🖨 School summary</button>' : ''}</div></div>`;
   if (!head){ const L = (ME.recs||[]).filter(o => o.tool===ME.tool && String(o.term)===ME.term);
-    if (ME.cls && meRec(ME.cls)){ v.innerHTML = top + meForm(ME.cls, true); return; }
-    v.innerHTML = top + (L.length ? `<div class="mecards">${L.map(o => { const s = meScore(o.cls, o.data); return `<button class="mecard" onclick="ME.cls='${esc(o.cls)}';meDraw()"><b>${esc(o.cls)}</b><span class="mepct">${s.pct==null?'':s.pct+'%'}</span><small>${s.band?esc(s.band[1]):''}</small><small>Locked ${esc(dShort(String(o.lockedOn).slice(0,10)))}</small></button>`; }).join('')}</div>`
-      : `<div class="empty">No result for you yet in Term ${ME.term}. The result shows here once the School Head saves and locks it.</div>`); return; }
+    if (ME.cls && meRec(ME.cls)){ v.innerHTML = top + meForm(ME.cls, meRec(ME.cls).status==='Locked'); mePhFill(); return; }
+    v.innerHTML = top + (L.length ? `${L.some(o => o.status!=='Locked') ? meGuide() : ''}<div class="mecards">${L.map(o => { const s = meScore(o.cls, o.data), lk = o.status==='Locked'; return `<button class="mecard" onclick="ME.cls='${esc(o.cls)}';meDraw()"><b>${esc(o.cls)}</b><span class="mepct">${s.pct==null?'':s.pct+'%'}</span><small>${s.band?esc(s.band[1])+(s.all?'':' (provisional)'):''}</small><small class="mest ${lk?'lk':'dr'}">${lk ? '🔒 Final, locked '+esc(dShort(String(o.lockedOn).slice(0,10))) : '✎ Draft, you can answer it'}</small></button>`; }).join('')}</div>`
+      : `<div class="empty">Nothing for you yet in Term ${ME.term}. The monitoring of your class shows here once the School Head shares the draft or locks the result.</div>`); return; }
   const chips = ME_CLASSES.map(c => { const o = meRec(c), s = o ? meScore(c, o.data) : null;
     return `<button class="mecard ${ME.cls===c?'on':''}" onclick="ME.cls='${c}';meDraw()"><b>${c}</b><span class="mepct">${s && s.pct!=null ? s.pct+'%' : ''}</span><small class="mest ${o ? (o.status==='Locked'?'lk':'dr') : ''}">${o ? (o.status==='Locked' ? '🔒 Locked' : '✎ Draft') : 'Not started'}</small></button>`; }).join('');
   v.innerHTML = top + `<div class="mecards">${chips}</div>` + (ME.cls ? meForm(ME.cls, meRec(ME.cls) && meRec(ME.cls).status==='Locked') : meSchoolHtml());
@@ -12772,11 +12836,22 @@ function meIssues(){ const M = {}; ME_CLASSES.filter(c => !meIsK(c)).forEach(c =
 function meItem(id){ const P = ME_PARTS.concat([ME_KPART]).find(p => p.k===id[0]); return P ? P.items[Number(id.slice(1))-1][0] : id; }
 
 /* ----- the form of one class ----- */
+function meGuide(){ return `<div class="meguide"><b>📝 You can help complete this monitoring tool.</b><span>The School Head shared the draft with you. You can edit the draft and answer the items on your own, add remarks, evidence and photos, and fill in the logs, so it will be complete. Tap <b>Save my answers</b> when done. Each answer you give shows your name, the date and the time, so we are all guided. The School Head reviews it, then saves and locks it as final.</span></div>`; }
+function meStampTxt(x){ if (!x || !x.n) return ''; if (x.h || !x.at) return x.n; const at = String(x.at); return x.n+', '+dShort(at.slice(0,10))+', '+fmtTime(at.slice(11,16)); }
+function meStamp(x){ const t = meStampTxt(x); return t ? `<small class="mestamp">✎ ${esc(t)}</small>` : ''; }
+function meCanEdit(o){ if (USER.role==='head') return !o || o.status!=='Locked'; return !!o && o.status!=='Locked' && !!(o.data||{}).share; }
+function mePics(d){ const L = []; meParts(ME.cls).forEach(P => P.items.forEach((_, i) => { const id = P.k+(i+1); ((d.ph||{})[id]||[]).forEach(p => L.push({ id, p, st:(d.st||{})[id] })); })); ((d.ph||{}).gen||[]).forEach(p => L.push({ id:'gen', p, st:(d.st||{}).gen })); return L; }
+function meColCols(n){ return n<=1 ? 1 : n<=4 ? 2 : n<=9 ? 3 : 4; }
 function meData(){ const o = meRec(ME.cls); if (!ME.cur || ME.cur.cls!==ME.cls || ME.cur.term!==ME.term || ME.cur.tool!==ME.tool){ const d = o ? JSON.parse(JSON.stringify(o.data||{})) : meBlank(ME.cls); ['info','r','rem','ev','ph','fb'].forEach(k => d[k] = d[k] || {}); ['prt','tlog','seat'].forEach(k => d[k] = d[k] || []);
-    const sec = meSec(ME.cls); ME.cur = { cls:ME.cls, term:ME.term, tool:ME.tool, id: o ? o.id : '', ex: o ? o.ex : '', adv: o ? o.adv : (sec && sec.adviser || ''), d, dirty:false }; } return ME.cur; }
-function meForm(cls, ro){ const C = meData(), d = C.d, s = meScore(cls, d), head = USER.role==='head', k = meIsK(cls), o = meRec(cls), dis = ro ? 'disabled' : '';
+    const sec = meSec(ME.cls); if (!o) d.share = true; ME.cur = { cls:ME.cls, term:ME.term, tool:ME.tool, id: o ? o.id : '', ex: o ? o.ex : '', adv: o ? o.adv : (sec && sec.adviser || ''), d, base: JSON.parse(JSON.stringify(o ? o.data||{} : {})), baseUp: o ? o.updated : '', dirty:false }; } return ME.cur; }
+function meDiff(b, d){ const ch = {}, J = x => JSON.stringify(x===undefined ? '' : x);
+  ['r','rem','ev','ph','info','fb'].forEach(k => { const m = {}, B = b[k]||{}, D = d[k]||{}; new Set(Object.keys(B).concat(Object.keys(D))).forEach(id => { if (J(B[id])!==J(D[id])) m[id] = D[id]===undefined ? (k==='ph' ? [] : '') : D[id]; }); if (Object.keys(m).length) ch[k] = m; });
+  if ((b.mode||'Paper Based')!==(d.mode||'Paper Based') || (!b.mode && d.mode)) ch.mode = d.mode;
+  ['prt','tlog','seat'].forEach(k => { if (J(b[k]||[])!==J(d[k]||[])) ch[k] = d[k]; });
+  if (!!b.share!==!!d.share) ch.share = !!d.share; return ch; }
+function meForm(cls, ro){ const C = meData(), d = C.d, s = meScore(cls, d), head = USER.role==='head', k = meIsK(cls), o = meRec(cls), dis = ro ? 'disabled' : '', st = d.st || {};
   const ppl = (ME.people||[]).filter(p => p.role!=='head'), pick = (f, val) => `<select ${dis} onchange="ME.cur.${f}=this.value;meDirty()"><option value="">Choose the account</option>${ppl.map(p => `<option value="${esc(p.email)}" ${p.email===val?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
-  const inp = (f, lab, type) => `<label>${lab}<input ${dis} type="${type||'text'}" value="${esc(d.info[f]||'')}" oninput="ME.cur.d.info['${f}']=this.value;meDirty()"></label>`;
+  const inp = (f, lab, type) => `<label>${lab}<input ${dis} type="${type||'text'}" value="${esc(d.info[f]||'')}" oninput="ME.cur.d.info['${f}']=this.value;meDirty()">${meStamp(st['_info_'+f])}</label>`;
   const items = meParts(cls).map(P => { const na = P.cba && d.mode!=='CBA', ps = s.parts.find(x => x.k===P.k);
     return `<div class="lmcard mepart"><div class="tqh"><b>${P.k}. ${esc(P.t.toUpperCase())}</b><span class="mepill">${na ? 'NA (Paper Based)' : ps.pct==null ? 'Not rated' : ps.e+' of '+ps.pos+' · '+ps.pct+'%'}</span></div>
       ${na ? '<p class="hint">Part D is set to NA because the mode is Paper Based.</p>' : P.items.map((it, i) => { const id = P.k+(i+1), v = d.r[id], low = v!==undefined && v!=='NA' && Number(v) < 2, ph = d.ph[id] || [];
@@ -12784,7 +12859,7 @@ function meForm(cls, ro){ const C = meData(), d = C.d, s = meScore(cls, d), head
           <div class="merate">${['2','1','0','NA'].map(x => `<button ${dis} class="${String(v)===x?'on r'+x:''}" onclick="meRate('${id}','${x}')">${x}</button>`).join('')}</div>
           ${ro && !d.rem[id] && !d.ev[id] && !ph.length ? '' : `<div class="meextra"><textarea ${dis} class="${low && !String(d.rem[id]||'').trim() ? 'need' : ''}" placeholder="Remarks${low ? ' (needed for a 1 or 0)' : ''}" oninput="ME.cur.d.rem['${id}']=this.value;this.classList.toggle('need',!this.value.trim()&&${low});meDirty()">${esc(d.rem[id]||'')}</textarea>
           <input ${dis} placeholder="Evidence (what you saw or checked)" value="${esc(d.ev[id]||'')}" oninput="ME.cur.d.ev['${id}']=this.value;meDirty()">
-          <div class="mephs">${ph.map((p, j) => `<span class="meph" data-meph="${esc(p)}">${ro ? '' : `<i onclick="mePhDel('${id}',${j})">×</i>`}</span>`).join('')}${ro ? '' : `<label class="btn small ghost">📷 Add photo<input type="file" accept="image/*" hidden onchange="mePhAdd('${id}',this)"></label>`}</div></div>`}</div>`; }).join('')}</div>`; }).join('');
+          <div class="mephs">${ph.map((p, j) => `<span class="meph" data-meph="${esc(p)}">${ro ? '' : `<i onclick="mePhDel('${id}',${j})">×</i>`}</span>`).join('')}${ro ? '' : `<label class="btn small ghost">📷 Add photo<input type="file" accept="image/*" hidden onchange="mePhAdd('${id}',this)"></label>`}</div></div>`}${meStamp(st[id])}</div>`; }).join('')}</div>`; }).join('');
   const sumBox = `<div class="lmcard mesum"><div class="tqh"><b>F. SUMMARY</b>${s.all ? '' : '<span class="mepill warn">Provisional, '+(s.n - s.rated)+' item'+(s.n-s.rated===1?'':'s')+' not yet rated</span>'}</div>
     <div class="table-wrap"><table class="tqtbl"><thead><tr><th>Part</th><th>Points earned</th><th>Possible points</th><th>Percent</th><th>Critical items not fully met</th></tr></thead><tbody>
     ${s.parts.map(p => `<tr><td>${p.k}. ${esc(p.t)}</td><td>${p.e}</td><td>${p.pos}</td><td>${p.pct==null?'NA':p.pct+'%'}</td><td>${p.crit.map(x => x.slice(1)).join(', ')}</td></tr>`).join('')}
@@ -12795,23 +12870,30 @@ function meForm(cls, ro){ const C = meData(), d = C.d, s = meScore(cls, d), head
   const tlog = k ? '' : meGrid('tlog', 'Schedule and time log', [['dt','Date','date'],['subj','Subject'],['mode','Mode','mode'],['ss','Scheduled start','time'],['se','Scheduled end','time'],['as','Actual start','time'],['ae','Actual end','time'],['n','Takers present','number'],['ord','In posted order','yn']], ro, r => { const x = meFollowed(r); return x==null ? '' : x ? '<b class="lmc g">Followed</b>' : '<b class="lmc r">Not followed</b>'; }, 'A subject is followed when it is taken in the posted order, starts within 5 minutes of schedule, and ends no later than scheduled.');
   const seat = k ? '' : `<details class="lmcard" ${d.seat.some(x => x && x.n) ? '' : ''}><summary><b>Annex A. Seat plan</b> <span class="hint">30 seats, name, device and signal</span></summary>
     <div class="meroom"><div class="mefront">FRONT OF THE ROOM</div><div class="meseats">${Array.from({length:30}, (_, i) => { const x = d.seat[i] || {}; return `<div class="meseat"><small>${i+1}</small><input ${dis} placeholder="Name" value="${esc(x.n||'')}" oninput="meSeat(${i},'n',this.value)"><input ${dis} placeholder="Device" value="${esc(x.d||'')}" oninput="meSeat(${i},'d',this.value)"><select ${dis} onchange="meSeat(${i},'s',this.value)"><option value="">Signal</option><option ${x.s==='S'?'selected':''} value="S">S strong</option><option ${x.s==='F'?'selected':''} value="F">F fair</option></select></div>`; }).join('')}</div><div class="medoor">DOOR</div></div>
-    <button class="btn small ghost" onclick="mePrintSeat()">🖨 Print seat plan</button></details>`;
-  const fb = `<div class="lmcard"><div class="tqh"><b>G. FEEDBACK</b></div>${[['str','Strengths observed'],['imp','Areas for improvement'],['act','Agreed action and deadline']].map(([f, l]) => `<label class="mefb">${l}<textarea ${dis} oninput="ME.cur.d.fb['${f}']=this.value;meDirty()">${esc(d.fb[f]||'')}</textarea></label>`).join('')}</div>`;
+    <button class="btn small ghost" onclick="mePrintSeat()">🖨 Print seat plan</button>${meStamp(st._seat)}</details>`;
+  const fb = `<div class="lmcard"><div class="tqh"><b>G. FEEDBACK</b>${head ? '' : '<span class="hint">Written by the School Head</span>'}</div>${[['str','Strengths observed'],['imp','Areas for improvement'],['act','Agreed action and deadline']].map(([f, l]) => `<label class="mefb">${l}<textarea ${ro || !head ? 'disabled' : ''} oninput="ME.cur.d.fb['${f}']=this.value;meDirty()">${esc(d.fb[f]||'')}</textarea>${meStamp(st['_fb_'+f])}</label>`).join('')}</div>`;
+  const P = mePics(d), cc = meColCols(P.length);
+  const pics = `<div class="lmcard"><div class="tqh"><b>H. M&E PICTURES</b><span class="hint">${P.length ? P.length+' photo'+(P.length===1?'':'s')+', arranged as a collage by themselves' : 'All photos taken in this monitoring are arranged here as a collage'}</span></div>
+    ${P.length ? `<div class="mecol" style="grid-template-columns:repeat(${cc},1fr)">${P.map(x => `<figure class="meph" data-meph="${esc(x.p)}"><figcaption>${x.id==='gen' ? 'General' : 'Item '+x.id}${x.st ? ', '+esc(meStampTxt(x.st)) : ''}</figcaption></figure>`).join('')}</div>` : ''}
+    ${ro ? '' : `<label class="btn small ghost" style="margin-top:8px">📷 Add a general photo<input type="file" accept="image/*" hidden onchange="mePhAdd('gen',this)"></label>`}</div>`;
+  const share = head && !ro ? `<label class="check meshare"><input type="checkbox" ${d.share ? 'checked' : ''} onchange="ME.cur.d.share=this.checked;meDirty()"> Let the ${k ? 'teacher' : 'examiner'} and the adviser see and answer this draft. They are told they can edit it and complete it. Their answers show their name, date and time.</label>` : '';
   const acts = head ? (ro ? `<button class="btn" onclick="mePrintResult()">🖨 Print result</button><button class="btn ghost" onclick="meUnlock()">🔓 Unlock to correct</button><button class="btn ghost" onclick="meDelete()">🗑 Remove</button>`
       : `<button class="btn ghost" onclick="meSave(false)">💾 Save draft</button><button class="btn" onclick="meSave(true)">🔒 Save and lock</button><button class="btn ghost" onclick="mePrintResult()">🖨 Print</button>${o ? '<button class="btn ghost" onclick="meDelete()">🗑 Remove</button>' : ''}`)
-    : `<button class="btn" onclick="mePrintResult()">🖨 Print my result</button><button class="btn ghost" onclick="ME.cls=\'\';meDraw()">Back</button>`;
+    : ro ? `<button class="btn" onclick="mePrintResult()">🖨 Print my result</button><button class="btn ghost" onclick="meBack()">Back</button>`
+    : `<button class="btn" onclick="meSave(false)">💾 Save my answers</button><button class="btn ghost" onclick="mePrintResult()">🖨 Print the draft</button><button class="btn ghost" onclick="meBack()">Back</button>`;
   return `<div class="meform"><div class="lmcard"><div class="tqh"><b>${esc(cls)} · Term ${ME.term} ${k ? 'Kindergarten monitoring' : 'examination monitoring'}</b><span class="mepill ${o && o.status==='Locked' ? 'lk' : ''}">${o ? (o.status==='Locked' ? '🔒 Locked '+esc(dShort(String(o.lockedOn).slice(0,10))) : '✎ Draft, saved '+esc(dShort(String(o.updated).slice(0,10)))) : 'New, not yet saved'}</span></div>
+    ${!head && !ro ? meGuide() : ''}${share}
     <p class="hint">Rate each item 2 (fully met), 1 (partly met), 0 (not met) or NA. A remark is needed for every 1 or 0. ★ marks a critical item; a 1 or 0 on it needs same day action.</p>
     <div class="meinfo">${head ? `<label>${k ? 'Teacher' : 'Examiner'} account${pick('ex', C.ex)}</label><label>Adviser account${pick('adv', C.adv)}</label>` : `<label>${k?'Teacher':'Examiner'}<input disabled value="${esc(d.info.exName || mePname(C.ex))}"></label><label>Adviser<input disabled value="${esc(d.info.advName || mePname(C.adv))}"></label>`}
-      ${k ? '' : `<label>Mode<select ${dis} onchange="ME.cur.d.mode=this.value;meDirty(true)"><option ${d.mode!=='CBA'?'selected':''}>Paper Based</option><option ${d.mode==='CBA'?'selected':''}>CBA</option></select></label>`}
+      ${k ? '' : `<label>Mode<select ${dis} onchange="ME.cur.d.mode=this.value;meDirty(true)"><option ${d.mode!=='CBA'?'selected':''}>Paper Based</option><option ${d.mode==='CBA'?'selected':''}>CBA</option></select>${meStamp(st._mode)}</label>`}
       ${inp('date','Date monitored','date')}${inp('time','Time of visit','time')}${k ? inp('reg','Learners enrolled','number') : inp('reg','Registered takers','number')}${inp('present','Present','number')}${inp('absent','Absent','number')}</div></div>
-    ${items}${prt}${tlog}${seat}${sumBox}${fb}
+    ${items}${prt}${tlog}${seat}${sumBox}${fb}${pics}
     <div class="mebar">${acts}</div></div>`; }
 function meGrid(f, title, cols, ro, end, note){ const L = ME.cur.d[f], dis = ro ? 'disabled' : '';
   const cell = (r, i, c) => { const [k, , t] = c, v = r[k]||''; if (t==='yn') return `<select ${dis} onchange="meCell('${f}',${i},'${k}',this.value,1)"><option value=""></option><option ${v==='Y'?'selected':''} value="Y">Yes</option><option ${v==='N'?'selected':''} value="N">No</option></select>`;
     if (t==='mode') return `<select ${dis} onchange="meCell('${f}',${i},'${k}',this.value)"><option ${v!=='CBA'?'selected':''}>Paper</option><option ${v==='CBA'?'selected':''}>CBA</option></select>`;
     return `<input ${dis} type="${t||'text'}" value="${esc(v)}" ${t ? `onchange="meCell('${f}',${i},'${k}',this.value,1)"` : `oninput="meCell('${f}',${i},'${k}',this.value)"`}>`; };
-  return `<div class="lmcard"><div class="tqh"><b>${title}</b>${ro ? '' : `<button class="btn small ghost" onclick="ME.cur.d['${f}'].push({});meDirty(true)">+ Add subject</button>`}</div>${note ? `<p class="hint">${note}</p>` : ''}
+  return `<div class="lmcard"><div class="tqh"><b>${title}</b>${meStamp((ME.cur.d.st||{})['_'+f])}${ro ? '' : `<button class="btn small ghost" onclick="ME.cur.d['${f}'].push({});meDirty(true)">+ Add subject</button>`}</div>${note ? `<p class="hint">${note}</p>` : ''}
     <div class="table-wrap"><table class="tqtbl megrid"><thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th>${ro?'':'<th></th>'}</tr></thead><tbody>
     ${L.map((r, i) => `<tr>${cols.map(c => `<td>${cell(r, i, c)}</td>`).join('')}<td>${end(r)}</td>${ro ? '' : `<td><button class="btn small ghost" onclick="ME.cur.d['${f}'].splice(${i},1);meDirty(true)">×</button></td>`}</tr>`).join('') || `<tr><td colspan="${cols.length+2}" class="hint">No subject yet.${ro ? '' : ' Tap Add subject.'}</td></tr>`}</tbody></table></div></div>`; }
 function meDirty(redraw){ if (ME.cur) ME.cur.dirty = true; if (redraw){ const y = window.scrollY; meDraw(); window.scrollTo(0, y); } else meLive(); }
@@ -12824,13 +12906,17 @@ async function mePhAdd(id, inp){ const f = inp.files && inp.files[0]; if (!f) re
   catch(e){ toast(e.message || 'The photo could not be added.'); } finally { loading(false); } }
 function mePhDel(id, j){ (ME.cur.d.ph[id]||[]).splice(j, 1); meDirty(true); }
 async function mePhFill(){ for (const el of [...document.querySelectorAll('[data-meph]')]){ const u = await pqfData(el.dataset.meph); if (u){ const im = document.createElement('img'); im.src = u; im.alt = ''; im.onclick = () => { const w = window.open(); if (w) w.document.write('<img src="'+u+'" style="max-width:100%">'); }; el.prepend(im); } } }
-async function meSave(lock){ const C = ME.cur, s = meScore(ME.cls, C.d);
+function meBack(){ if (ME.cur && ME.cur.dirty && Object.keys(meDiff(ME.cur.base, ME.cur.d)).length && !confirm('You have answers that are not yet saved. Leave without saving?')) return; ME.cls = ''; ME.cur = null; meDraw(); }
+async function meSave(lock){ const C = ME.cur, s = meScore(ME.cls, C.d), head = USER.role==='head';
   if (lock){ if (!C.ex && !C.adv) return toast('Choose the examiner or the adviser account first.'); if (!s.all) return toast('Rate all the items first. '+(s.n - s.rated)+' item'+(s.n-s.rated===1?' is':'s are')+' not yet rated.'); if (s.missRem.length) return toast('Write a remark for item'+(s.missRem.length===1?' ':'s ')+s.missRem.join(', ')+' first.');
     if (!confirm('Save and lock this result? The examiner and the adviser will be able to see and print it.')) return; }
-  C.d.complete = s.complete; C.d.info.exName = mePname(C.ex) || C.d.info.exName || ''; C.d.info.advName = mePname(C.adv) || C.d.info.advName || ''; C.d.sum = { pct:s.pct, ontime:s.ontime, rating:s.band ? s.band[1] : '' };
-  loading(true, lock ? 'Saving and locking...' : 'Saving the draft...');
-  try{ const r = await api('meSave', { rec:{ id:C.id, tool:ME.tool, term:ME.term, cls:ME.cls, ex:C.ex, adv:C.adv, data:C.d }, lock:!!lock }); ME.recs = r.recs || ME.recs; ME.cur = null; toast(lock ? 'Saved and locked.' : 'Draft saved.'); meDraw(); }
-  catch(e){ handleErr(e); } finally { loading(false); } }
+  const ch = meDiff(C.base, C.d); ch.complete = s.complete; ch.sum = { pct:s.pct, ontime:s.ontime, rating:s.band ? s.band[1] : '' };
+  if (head) ch.names = { ex: mePname(C.ex) || C.d.info.exName || '', adv: mePname(C.adv) || C.d.info.advName || '' };
+  if (!head && Object.keys(ch).length <= 2) return toast('Nothing new to save yet.');
+  loading(true, lock ? 'Saving and locking...' : head ? 'Saving the draft...' : 'Saving your answers...');
+  try{ const r = await api('meSave', { rec:{ id:C.id, tool:ME.tool, term:ME.term, cls:ME.cls, ex:C.ex, adv:C.adv, ch, base:C.baseUp }, lock:!!lock }); ME.recs = r.recs || ME.recs; ME.cur = null;
+    toast(lock ? 'Saved and locked.' : head ? (C.d.share && (C.ex || C.adv) ? 'Draft saved. The examiner and the adviser can see and answer it.' : 'Draft saved.') : 'Your answers are saved. Your name, the date and the time show on each one.'); meDraw(); }
+  catch(e){ if (/^RELOAD:/.test(e.message||'')){ try{ const r = await api('meLoad', {}); ME.recs = r.recs; ME.cur = null; meDraw(); }catch(x){} toast(e.message.replace(/^RELOAD:\s*/, '')); } else handleErr(e); } finally { loading(false); } }
 async function meUnlock(){ const o = meRec(ME.cls); if (!o || !confirm('Unlock this result to correct it? The examiner and the adviser will not see it until you lock it again.')) return;
   loading(true, 'Unlocking...'); try{ const r = await api('meAct', { id:o.id, act:'unlock' }); ME.recs = r.recs; ME.cur = null; meDraw(); }catch(e){ handleErr(e); } finally { loading(false); } }
 async function meDelete(){ const o = meRec(ME.cls); if (!o || !confirm('Remove the '+o.cls+' entry? It goes to Deleted items, where it can be brought back.')) return;
@@ -12852,7 +12938,7 @@ function meToolBody(cls, d, blank){ const k = meIsK(cls), s = blank ? null : meS
     <p style="font-size:9pt;margin:4px 0">Rate each item 2 (fully met), 1 (partly met), 0 (not met) or NA. A remark is needed for every 1 or 0. ★ marks a critical item; a 1 or 0 on it needs same day action.</p>`;
   const parts = meParts(cls).map(P => { const na = !blank && P.cba && !cba;
     return `<table class="stfp-tbl mep-t"><thead><tr><th colspan="7" class="mep-ph">${P.k}. ${esc(P.t.toUpperCase())}${P.cba ? ' (set to NA when the mode is Paper Based)' : ''}</th></tr><tr><th style="width:4%">No.</th><th>Indicator</th><th class="c" style="width:4%">2</th><th class="c" style="width:4%">1</th><th class="c" style="width:4%">0</th><th class="c" style="width:4%">NA</th><th style="width:30%">Remarks and evidence</th></tr></thead><tbody>
-      ${P.items.map((it, i) => { const id = P.k+(i+1), r = na ? 'NA' : blank ? '' : String(d.r[id]===undefined ? '' : d.r[id]), rem = blank ? '' : [d.rem[id], d.ev[id] ? 'Evidence: '+d.ev[id] : ''].filter(Boolean).map(esc).join('<br>');
+      ${P.items.map((it, i) => { const id = P.k+(i+1), r = na ? 'NA' : blank ? '' : String(d.r[id]===undefined ? '' : d.r[id]), rem = blank ? '' : [d.rem[id], d.ev[id] ? 'Evidence: '+d.ev[id] : ''].filter(Boolean).map(esc).concat(meStampTxt((d.st||{})[id]) ? ['<i class="mep-st">✎ '+esc(meStampTxt(d.st[id]))+'</i>'] : []).join('<br>');
         return `<tr><td class="c">${i+1}</td><td>${esc(it[0])}${it[1] ? ' ★' : ''}</td>${['2','1','0','NA'].map(x => `<td class="c">${blank ? box : r===x ? '✔' : ''}</td>`).join('')}<td>${rem}</td></tr>`; }).join('')}</tbody></table>`; }).join('');
   const prt = k ? '' : `<table class="stfp-tbl mep-t"><thead><tr><th colspan="9" class="mep-ph">TEST PAPER PRINTING TRACKER</th></tr><tr><th>Subject</th><th>Exam date</th><th>Copies needed</th><th>Copies printed</th><th>Date and time printed</th><th>Complete and clear (Y/N)</th><th>Sealed and secured (Y/N)</th><th>Checked by</th><th>Status</th></tr></thead><tbody>
     ${(blank ? Array(8).fill({}) : (d.prt.length ? d.prt : [{}])).map(r => `<tr><td>${v(r.subj)}&nbsp;</td><td>${v(r.ex ? dShort(r.ex) : '')}</td><td>${v(r.need)}</td><td>${v(r.got)}</td><td>${v(r.on ? dShort(String(r.on).slice(0,10))+' '+String(r.on).slice(11,16) : '')}</td><td>${v(r.cc)}</td><td>${v(r.sec)}</td><td>${v(r.by)}</td><td>${blank ? '' : mePrtReady(r)==null ? '' : mePrtReady(r) ? 'Ready' : 'Not ready'}</td></tr>`).join('')}</tbody></table>
@@ -12868,11 +12954,12 @@ function meToolBody(cls, d, blank){ const k = meIsK(cls), s = blank ? null : meS
   const sig = `<div class="mep-sig">${[[k?'Teacher':'Examiner', I.exName], ['Adviser', I.advName], ['Monitored by', ME_HEAD, 'School Head']].map(([l, n, r]) => `<div><small>${l}:</small><b>${esc(String(blank && l!=='Monitored by' ? '' : n||'').toUpperCase()) || '&nbsp;'}</b><small>${r || 'Signature over Printed Name'}</small></div>`).join('')}</div>`;
   return info + parts + prt + tlog + sum + fbk + sig; }
 async function mePrintResult(){ const C = meData(), cls = ME.cls, d = JSON.parse(JSON.stringify(C.d)); d.info.exName = d.info.exName || mePname(C.ex); d.info.advName = d.info.advName || mePname(C.adv);
-  const o = meRec(cls), locked = o && o.status==='Locked', pics = [];
-  Object.keys(d.ph||{}).forEach(id => (d.ph[id]||[]).forEach(p => pics.push({ id, p })));
-  let photos = ''; if (pics.length){ loading(true, 'Getting the photos...'); const L = []; for (const x of pics){ const u = await pqfData(x.p); if (u) L.push(`<figure><img src="${u}" alt=""><figcaption>Item ${x.id}</figcaption></figure>`); } loading(false); if (L.length) photos = `<div class="mep-pics"><p class="mep-ph" style="font-weight:700;padding:3px 6px">EVIDENCE PHOTOS</p>${L.join('')}</div>`; }
-  meWrap((meIsK(cls) ? 'Kindergarten Monitoring Tool on Examination Days' : 'Term Examination Monitoring Tool')+' · Result', 'Term '+ME.term+(locked ? '' : ' · Draft, not yet locked')+' · '+cls, meToolBody(cls, d, false) + photos + `<p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}.</p>`); }
-function meEmptyAsk(){ stfModal(`<h3>Print the empty tool</h3><p class="hint">For writing by hand during the visit.</p><div class="head-actions" style="flex-wrap:wrap"><button class="btn" onclick="closeModal();mePrintEmpty('')">Grades 1 to 6</button><button class="btn ghost" onclick="closeModal();mePrintEmpty('Kindergarten')">Kindergarten</button><button class="btn ghost" onclick="closeModal();mePrintSeat(true)">Seat plan only</button></div>`); }
+  const o = meRec(cls), locked = o && o.status==='Locked', P = mePics(d);
+  let photos = ''; if (P.length){ loading(true, 'Arranging the photos...'); const L = []; for (const x of P){ const u = await pqfData(x.p); if (u) L.push({ u, x }); } loading(false);
+    if (L.length){ const cc = meColCols(L.length), rows = Math.ceil(L.length/cc), h = Math.min(110, Math.floor(200/rows) - 6);
+      photos = `<div class="mep-colwrap"><p class="mep-ph" style="font-weight:700;padding:3px 6px;margin:0 0 3mm">H. M&E PICTURES · ${esc(cls)} · Term ${esc(ME.term)}</p><div class="mep-col" style="grid-template-columns:repeat(${cc},1fr)">${L.map(y => `<figure><img src="${y.u}" alt="" style="height:${h}mm"><figcaption>${y.x.id==='gen' ? 'General' : 'Item '+y.x.id}${y.x.st ? ', '+esc(meStampTxt(y.x.st)) : ''}</figcaption></figure>`).join('')}</div></div>`; } }
+  meWrap((meIsK(cls) ? 'Kindergarten Monitoring Tool on Examination Days' : 'Term Examination Monitoring Tool')+' · Result', 'Term '+ME.term+(locked ? '' : ' · Draft, not yet locked')+' · '+cls, meToolBody(cls, d, false) + `<p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}. ✎ shows who gave each answer. Answers by the School Head show the name only; answers by a teacher show the name, date and time.</p>` + photos); }
+function meEmptyAsk(){ stfModal(`<h3>Print the empty tool</h3><p class="hint">For writing by hand during the visit.</p><div class="head-actions" style="flex-wrap:wrap"><button class="btn" onclick="closeModal('stfModal');mePrintEmpty('')">Grades 1 to 6</button><button class="btn ghost" onclick="closeModal('stfModal');mePrintEmpty('Kindergarten')">Kindergarten</button><button class="btn ghost" onclick="closeModal('stfModal');mePrintSeat(true)">Seat plan only</button></div>`); }
 function mePrintEmpty(cls){ const body = meToolBody(cls, null, true) + (cls ? '' : '<div style="break-before:page">'+meSeatHtml(null)+'</div>');
   meWrap(cls ? 'Kindergarten Monitoring Tool on Examination Days' : 'Term Examination Monitoring Tool', 'Term '+ME.term+' · '+(cls ? 'Kindergarten does not take the term examination. This tool checks the class on examination days.' : 'Computer Based Assessment (CBA) and Paper Based'), body); }
 function meSeatHtml(d){ const S = (d && d.seat) || [];
