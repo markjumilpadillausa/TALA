@@ -1427,6 +1427,35 @@ body.ntklocked{overflow:hidden}
 .invppl{display:grid;gap:8px}.invp{border:1px solid var(--line,#ddd);border-radius:14px;background:var(--card,#fff)}.invp summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}.invp summary::-webkit-details-marker{display:none}.invp summary::before{content:'▸';color:var(--muted)}.invp[open] summary::before{content:'▾'}.invp summary span{color:var(--muted);font-size:13px}.invp .invlist{padding:0 10px 10px}
 .nbcard.nbgap{box-shadow:0 0 0 2px #d93025 inset;background:#fff7f6}.nbgapl{background:#fdecea;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13.5px}.nbgapl ul{margin:4px 0 6px 18px;padding:0}.nbgapl b{color:#b3261e}.nbgapf{padding:6px 10px;border-radius:10px;background:#fdecea}
 .todoblk.urgent{border-color:#d93025;background:#fff4f3}.todoblk.urgent .todoblk-h b{color:#b3261e}.wurgent{background:#fdecea;border:1.5px solid #d93025;border-radius:12px;padding:10px 14px;margin:10px 0}.wurgent b{color:#b3261e}.wurgent ul{margin:6px 0 0 18px;padding:0}.wurgent li{margin:3px 0}
+
+/* 10.8 M&E Tools */
+.mecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.mecard{display:grid;gap:2px;text-align:left;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;cursor:pointer;font:inherit}
+.mecard.on{outline:2px solid var(--green,#1F5130)}.mecard .mepct{font-size:20px;font-weight:800}.mecard small{font-size:11.5px;opacity:.8}
+.mest.lk{color:#15803d;font-weight:700}.mest.dr{color:#b45309;font-weight:700}
+.mepill{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.06)}.mepill.warn{background:#fef3c7;color:#92400e}.mepill.lk{background:#dcfce7;color:#166534}
+.meinfo{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.meinfo label,.mefb{display:grid;gap:3px;font-size:12.5px;font-weight:600}
+.mefb{margin:6px 0}.mefb textarea{min-height:56px}
+.meitem{border-top:1px solid var(--line,#eee);padding:8px 0;display:grid;gap:6px}.meitem.low{background:rgba(220,38,38,.04)}
+.meq{display:flex;gap:8px;align-items:flex-start}.meno{min-width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.07);display:grid;place-items:center;font-size:12px;font-weight:700}
+.mecrit{color:#d97706}.merate{display:flex;gap:6px;flex-wrap:wrap}
+.merate button{min-width:46px;padding:6px 10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;font-weight:700;cursor:pointer}
+.merate button.on.r2{background:#16a34a;color:#fff;border-color:#16a34a}.merate button.on.r1{background:#f59e0b;color:#fff;border-color:#f59e0b}.merate button.on.r0{background:#dc2626;color:#fff;border-color:#dc2626}.merate button.on.rNA{background:#64748b;color:#fff;border-color:#64748b}
+.meextra{display:grid;gap:5px}.meextra textarea{min-height:40px}.meextra textarea.need{border:2px solid #dc2626;background:#fef2f2}
+.mephs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.meph{position:relative;display:inline-block}.meph img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer}
+.meph i{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-style:normal;cursor:pointer;font-size:12px}
+.megrid input,.megrid select{min-width:90px;width:100%}.merating{font-size:14px;line-height:1.5}
+.meroom{border:1px solid var(--line,#ccc);border-radius:10px;padding:8px;margin:8px 0}.mefront,.medoor{text-align:center;font-weight:700;font-size:12px;padding:4px;background:rgba(0,0,0,.05);border-radius:6px}.medoor{width:90px;margin:6px 0 0 auto}
+.meseats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:6px 0}.meseat{display:grid;gap:3px;border:1px dashed var(--line,#ccc);border-radius:8px;padding:5px}.meseat small{font-weight:700}
+.mebar{position:sticky;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:var(--bg,#fff);z-index:3}
+.mep-wrap{width:100%;border-collapse:collapse}.mep-wrap>thead td,.mep-wrap>tfoot td,.mep-wrap>tbody>tr>td{padding:0;border:0}
+.mep-hd{width:100%;max-height:30mm;object-fit:contain;display:block;margin-bottom:2mm}
+.mep-ft{display:flex;align-items:center;gap:4mm;border-top:.4mm solid #0b3d91;padding-top:2mm;margin-top:3mm}.mep-ft img{height:11mm;width:auto}.mep-ft span{font-size:7.5pt;line-height:1.3}
+.mep .stfp-tbl td,.mep .stfp-tbl th{font-size:8.5pt;padding:2px 4px}.mep .c{text-align:center}.mep-ph{background:#e8efe9;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mep-t tr,.mep-keep{break-inside:avoid;page-break-inside:avoid}.mep-sig{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;margin-top:10mm;break-inside:avoid}.mep-sig div{display:grid;text-align:center}.mep-sig small:first-child{text-align:left}.mep-sig b{border-bottom:1px solid #000;min-height:5mm;margin-top:8mm}
+.mep-pics{display:flex;flex-wrap:wrap;gap:3mm;break-inside:avoid}.mep-pics p{width:100%;margin:4mm 0 0}.mep-pics figure{margin:0;width:42mm}.mep-pics img{width:42mm;height:32mm;object-fit:cover;border:1px solid #999}.mep-pics figcaption{font-size:7.5pt;text-align:center}
+.mep-front,.mep-door{text-align:center;font-weight:700;border:1px solid #000;padding:2mm;font-size:9pt}.mep-door{width:30mm;margin:2mm 0 0 auto}
+.mep-seats{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-top:3mm}.mep-seats div{border:1px solid #000;padding:1.5mm;display:grid;gap:1mm;font-size:8pt;min-height:17mm}.mep-seats small{font-weight:700}
 </style>
 </head>
 <body>
@@ -2151,8 +2180,8 @@ body.ntklocked{overflow:hidden}
 
 <script>
 /* Version information. Update CURRENT each time a new version is released. */
-const MIN_SERVER = '10.7'; // oldest Code.gs this page works with
-const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'10.7', date:'November 22, 2026' } };
+const MIN_SERVER = '10.8'; // oldest Code.gs this page works with
+const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'10.8', date:'November 30, 2026' } };
 function verLine(server){
   const old = server && (server.indexOf('older') > -1 || parseFloat(server) < parseFloat(MIN_SERVER));
   const s = server ? ' Server '+server+('.') : '';
@@ -8109,7 +8138,7 @@ async function repLac(kind){
   if (kind==='hub'){ hubProgView(); return; }
   if (kind==='nb'){ LAC.nb = $('rpNB').value; LAC.nbWho = $('rpNW') ? $('rpNW').value : USER.email; return nbPrint(); }
 }
-function pirDecks(){ const r = USER.role; return [[r==='head'?'pir':'me', r==='head'?'PIR Presentation':'My Status']].concat(r==='head'||r==='admin' ? [['pta','PTA Report']] : []).concat([['about','About TALA'], ['rep','Reports and documents'], ['tc','Tracking and Commendation'], ['dtr','DTR edit requests'], ['score','Scorecard']]); }
+function pirDecks(){ const r = USER.role; return [[r==='head'?'pir':'me', r==='head'?'PIR Presentation':'My Status']].concat(r==='head'||r==='admin' ? [['pta','PTA Report']] : []).concat([['about','About TALA'], ['rep','Reports and documents'], ['tc','Tracking and Commendation'], ['dtr','DTR edit requests'], ['score','Scorecard'], ['mon','M&E Tools']]); }
 
 /* ----- viewer ----- */
 async function openPir(mode){
@@ -8122,6 +8151,7 @@ async function openPir(mode){
   if (PIR.mode==='tc') return tcRecord();
   if (PIR.mode==='dtr') return derRecord();
   if (PIR.mode==='score') return scRecord();
+  if (PIR.mode==='mon') return meRecord();
   if (PIR.mode==='about'){ for (let i = 0; i < 10 && !window.qrcode; i++) await wait(200); pirBuild(); return; }
   if (PIR.mode==='pta'){ pirLoader(); await ensureData(); await ptaLoad(); pirBuild(); return; }
   pirLoader();
@@ -12627,6 +12657,239 @@ function scPrint(){ const R = scRows(), c = (r, s) => r===null ? '' : r+' '+qWor
   $('printArea').innerHTML = `<div class="stfprint"><div class="stfp-page">${stfPrintHead('Rating Period Scorecard of Teachers', 'School year to date, as of '+fmtLong(todayPH()))}<table class="stfp-tbl"><thead><tr><th>No.</th><th>Name of teacher</th><th>LPT and PPT timeliness</th><th>LPT and PPT quality</th><th>Weeks uploaded</th><th>DTR consistency</th><th>Tracking compliance</th><th>Observations</th></tr></thead><tbody>
     ${R.map((r, i) => `<tr><td>${i+1}</td><td>${esc(String(r.t.name).toUpperCase())}</td><td>${c(r.tl)}</td><td>${c(r.ql)}</td><td>${c(r.up, r.upTxt)}</td><td>${c(r.dtr, r.dreq+' requests')}</td><td>${c(r.tr, r.trTxt)}</td><td>${r.obs ? r.obs+' completed'+(r.obsLv ? ', average level '+r.obsLv : '') : ''}</td></tr>`).join('')}</tbody></table>
     <p style="font-size:9.5pt">Each part uses the scale 5 Outstanding, 4 Very Satisfactory, 3 Satisfactory, 2 Unsatisfactory, 1 Poor. It guides the rating; it is not the final IPCRF rating.</p>${sigBlock([{ label:'', name:'', role:'' }, { label:'Prepared by:', name:USER.name, role:USER.role==='head'?'School Head':'Administrative Officer' }])}<p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}.</p></div></div>`; setTimeout(() => window.print(), 250); }
+
+/* ===== M&E Tools (10.8): Term Examination Monitoring. More tools can be added to ME_TOOLS later. ===== */
+const ME_TOOLS = [{ k:'exam', name:'Term Examination Monitoring', icon:'📝' }];
+const ME_CLASSES = ['Kindergarten','Grade 1','Grade 2','Grade 3','Grade 4 Diamond','Grade 4 Emerald','Grade 5','Grade 6'];
+const ME_HEAD = 'MARK JUMIL T. PADILLA';
+const ME_PARTS = [
+  { k:'A', t:'Before the examination: readiness', items:[
+    ['Subject schedule with date and time slots is posted where learners can easily see it.', 1],
+    ['List of exam takers and the name of the assigned Grade Level Examiner are posted or on file.', 0],
+    ['Seat plan is prepared, labeled with grade, section and date, and posted or held by the examiner.', 1],
+    ['Seats are arranged differently from the regular class seating, with at least 1 meter between learners where space allows.', 0],
+    ['Room is clean, well lit and ventilated, with a "Testing in Progress" sign at the door.', 0],
+    ['Walls and boards have no visible answers or review materials related to the test.', 0],
+    ['Supply of bond paper and printer ink is enough for all test papers.', 0]] },
+  { k:'B', t:'Test papers: printing, counting and security', items:[
+    ['Test papers for Day 1 are printed, counted and secured on or before the day before the exam.', 1],
+    ['Succeeding test papers (Day 2) are printed, counted and secured on or before Day 1 of the exam.', 1],
+    ['Copies printed equal the number of takers; any spare copies are counted and recorded.', 0],
+    ['Pages are complete, in order, clear and readable, and match the correct subject and grade level.', 1],
+    ['Papers are kept in a labeled, closed envelope in a secure place, with no access by learners or unauthorized persons.', 1],
+    ['Papers already printed by the Adviser are turned over to the Examiner immediately.', 0]] },
+  { k:'C', t:'During the examination: conduct and time', items:[
+    ['Examiner is in the assigned room at least 15 minutes before the first schedule.', 1],
+    ['Bags and unrelated items are removed from seats and desks.', 0],
+    ['Learners sit according to the seat plan.', 1],
+    ['The posted subject schedule is followed in the correct order.', 1],
+    ['Each subject starts within 5 minutes of the scheduled time.', 1],
+    ['Each subject ends on the scheduled time; any extension is recorded with the reason.', 0],
+    ['Directions are read and explained clearly before learners begin, without giving answers.', 0],
+    ['Only the test paper for the current subject is opened; succeeding papers stay sealed.', 1],
+    ['Examiner actively monitors, stays in the room and does not use a mobile phone for personal matters.', 0],
+    ['Attendance is taken; absent learners are listed for a special schedule.', 0],
+    ['Incidents (late takers, power or signal loss, misprints) are written down with the action taken.', 0]] },
+  { k:'D', t:'For CBA takers only', cba:1, items:[
+    ["CBA seat plan places learners at the best signal points and shows each learner's seat and device.", 1],
+    ['Login credentials are complete for every taker, tested and kept confidential until the exam.', 1],
+    ['Devices are charged to at least 80% or plugged in, and chargers or extension cords are ready.', 0],
+    ['Internet signal and the exam link are tested at least one day before the exam.', 1],
+    ['All takers are logged in within 10 minutes of the scheduled start.', 0],
+    ['A backup plan is ready for power, signal or device failure (spare device, new time slot or printed copy).', 0],
+    ["Each learner's submission is confirmed and the number submitted equals the number of takers.", 1],
+    ['Learners are logged out and credentials are collected or secured after the exam.', 0]] },
+  { k:'E', t:'After the examination: retrieval, checking and reporting', items:[
+    ['Test papers and answer sheets retrieved equal the number distributed.', 1],
+    ['Used and unused papers are arranged, labeled and kept secure.', 0],
+    ['Grade Level Examiner checks the test papers of the assigned grade level.', 0],
+    ['Signed results are submitted to the Adviser.', 0],
+    ['Results and incident report are emailed to the School Head.', 0],
+    ['MPS and item analysis are completed, with least mastered competencies identified.', 0]] } ];
+const ME_KPART = { k:'K', t:'Kindergarten on examination days', items:[
+    ['The Kindergarten class (morning session) follows the posted class program on examination days.', 0],
+    ['Learners are supervised at all times, including arrival and dismissal.', 1],
+    ['Activities are managed so that nearby testing rooms are not disturbed.', 1],
+    ['Attendance is taken and recorded.', 0],
+    ['Learning activities and materials for the day are prepared and used.', 0],
+    ['Learner observations or anecdotal records for Term 2 are updated.', 0],
+    ['Learner portfolios or outputs for Term 2 are compiled and organized.', 0],
+    ['Term 2 learner progress reports are being prepared.', 0]] };
+const ME_BANDS = [[90,'Fully Compliant','Commend and sustain the practice.'],[75,'Substantially Compliant','Give feedback and correct minor gaps.'],[50,'Partially Compliant','Coach the teacher and recheck the next exam day.'],[0,'Needs Immediate Assistance','Act at once, assist and monitor closely.']];
+const ME = { tool:'exam', term:'2', cls:'', recs:null, people:[], sections:[], cur:null, view:'' };
+
+function meIsK(cls){ return /kinder/i.test(cls||''); }
+function meParts(cls){ return meIsK(cls) ? [ME_KPART] : ME_PARTS; }
+function meBand(p){ return p==null ? null : ME_BANDS.find(b => p >= b[0]); }
+function meBlank(cls){ return { mode:'Paper Based', info:{}, r:{}, rem:{}, ev:{}, ph:{}, prt:[], tlog:[], seat:[], fb:{} }; }
+function meRec(cls){ return (ME.recs||[]).find(o => o.tool===ME.tool && String(o.term)===String(ME.term) && o.cls===cls); }
+function meSec(cls){ const m = /^Grade (\d)\s*(.*)$/.exec(cls) || [], g = meIsK(cls) ? 'K' : m[1], s = (m[2]||'').toLowerCase();
+  return (ME.sections||[]).find(x => (String(x.grade).replace(/^grade\s*/i,'').replace(/^kinder.*/i,'K')===String(g)) && (!s || String(x.section).toLowerCase().indexOf(s) > -1)) || null; }
+function mePname(email){ const p = (ME.people||[]).find(x => x.email===email); return p ? p.name : ''; }
+
+// the score of one class
+function meScore(cls, d){ d = d || {}; const R = d.r || {}, cba = d.mode==='CBA', parts = meParts(cls).map(P => { let e = 0, pos = 0, rated = 0, crit = [];
+    P.items.forEach((it, i) => { const id = P.k+(i+1); let v = R[id]; if (P.cba && !cba) v = 'NA'; if (v===undefined || v==='') return; rated++; if (v==='NA') return; e += Number(v); pos += 2; if (it[1] && Number(v) < 2) crit.push(id); });
+    return { k:P.k, t:P.t, e, pos, pct: pos ? Math.round(e/pos*1000)/10 : null, rated, n:P.items.length, crit }; });
+  const e = parts.reduce((a,p) => a+p.e, 0), pos = parts.reduce((a,p) => a+p.pos, 0), rated = parts.reduce((a,p) => a+p.rated, 0), n = parts.reduce((a,p) => a+p.n, 0), pct = pos ? Math.round(e/pos*1000)/10 : null;
+  const missRem = []; parts.forEach(p => { const P = meParts(cls).find(x => x.k===p.k); P.items.forEach((it, i) => { const id = P.k+(i+1), v = (P.cba && !cba) ? 'NA' : R[id]; if ((v===0 || v==='0' || v===1 || v==='1') && !String((d.rem||{})[id]||'').trim()) missRem.push(id); }); });
+  const tl = (d.tlog||[]).filter(t => t.subj), fol = tl.filter(t => meFollowed(t)===true).length;
+  return { parts, e, pos, pct, rated, n, all: rated===n, missRem, complete: rated===n && !missRem.length, band: meBand(pct), ontime: tl.length ? Math.round(fol/tl.length*1000)/10 : null, tlN: tl.length, tlF: fol, crit: parts.reduce((a,p) => a.concat(p.crit), []) }; }
+function meMin(t){ const m = /^(\d{1,2}):(\d{2})/.exec(t||''); return m ? Number(m[1])*60+Number(m[2]) : null; }
+function meFollowed(t){ const ss = meMin(t.ss), se = meMin(t.se), as = meMin(t.as), ae = meMin(t.ae); if (ss==null || as==null || ae==null || se==null || !t.ord) return null; return t.ord==='Y' && as - ss <= 5 && ae <= se; }
+function mePrtReady(p){ if (!p.subj) return null; const ok = Number(p.got||0) >= Number(p.need||0) && Number(p.need||0) > 0 && p.cc==='Y' && p.sec==='Y' && p.on && p.ex && String(p.on).slice(0,10) < p.ex; return !!ok; }
+
+async function meRecord(){ const v = $('viewPir'), tabs = pirDecks().map(([k,l]) => `<button class="${PIR.mode===k?'on':''}" onclick="openPir('${k}')">${l}</button>`).join('');
+  if (!ME.recs) v.innerHTML = `<div class="ktabs" style="margin-top:0">${tabs}</div><div class="pirload"><div class="pirstar">★</div><b>Opening the M&E tools</b><div class="pirdots"><i></i><i></i><i></i></div></div>`;
+  try{ const r = await api('meLoad', {}); ME.recs = r.recs || []; ME.people = r.people || []; ME.sections = r.sections || []; }
+  catch(e){ if (!ME.recs){ v.innerHTML = `<div class="ktabs" style="margin-top:0">${tabs}</div><div class="empty">Could not open. <button class="btn small" onclick="meRecord()">Try again</button></div>`; return; } }
+  meDraw(); }
+function meTabs(){ return pirDecks().map(([k,l]) => `<button class="${PIR.mode===k?'on':''}" onclick="openPir('${k}')">${l}</button>`).join(''); }
+function meDraw(){ const v = $('viewPir'), head = USER.role==='head', T = ME_TOOLS.find(t => t.k===ME.tool);
+  const top = `<div class="ktabs" style="margin-top:0">${meTabs()}</div>
+    <div class="trk-head"><div><h2>${T.icon} M&E Tools</h2><p>${head ? 'Choose a tool, then a class. Save a draft anytime. Save and lock when done, so the examiner and the adviser can see and print the result.' : 'Your locked monitoring results. Only the results for your own class are shown.'}</p></div>
+      <div class="head-actions"><select onchange="ME.tool=this.value;ME.cls='';meDraw()">${ME_TOOLS.map(t => `<option value="${t.k}" ${t.k===ME.tool?'selected':''}>${t.name}</option>`).join('')}</select>
+      <select onchange="ME.term=this.value;ME.cls='';meDraw()">${['1','2','3'].map(t => `<option value="${t}" ${t===ME.term?'selected':''}>Term ${t}</option>`).join('')}</select>
+      <button class="btn ghost" onclick="meEmptyAsk()">🖨 Print empty tool</button>${head ? '<button class="btn ghost" onclick="mePrintSchool()">🖨 School summary</button>' : ''}</div></div>`;
+  if (!head){ const L = (ME.recs||[]).filter(o => o.tool===ME.tool && String(o.term)===ME.term);
+    if (ME.cls && meRec(ME.cls)){ v.innerHTML = top + meForm(ME.cls, true); return; }
+    v.innerHTML = top + (L.length ? `<div class="mecards">${L.map(o => { const s = meScore(o.cls, o.data); return `<button class="mecard" onclick="ME.cls='${esc(o.cls)}';meDraw()"><b>${esc(o.cls)}</b><span class="mepct">${s.pct==null?'':s.pct+'%'}</span><small>${s.band?esc(s.band[1]):''}</small><small>Locked ${esc(dShort(String(o.lockedOn).slice(0,10)))}</small></button>`; }).join('')}</div>`
+      : `<div class="empty">No result for you yet in Term ${ME.term}. The result shows here once the School Head saves and locks it.</div>`); return; }
+  const chips = ME_CLASSES.map(c => { const o = meRec(c), s = o ? meScore(c, o.data) : null;
+    return `<button class="mecard ${ME.cls===c?'on':''}" onclick="ME.cls='${c}';meDraw()"><b>${c}</b><span class="mepct">${s && s.pct!=null ? s.pct+'%' : ''}</span><small class="mest ${o ? (o.status==='Locked'?'lk':'dr') : ''}">${o ? (o.status==='Locked' ? '🔒 Locked' : '✎ Draft') : 'Not started'}</small></button>`; }).join('');
+  v.innerHTML = top + `<div class="mecards">${chips}</div>` + (ME.cls ? meForm(ME.cls, meRec(ME.cls) && meRec(ME.cls).status==='Locked') : meSchoolHtml());
+  if (ME.cls) mePhFill(); }
+
+function meSchoolHtml(){ const L = ME_CLASSES.filter(c => !meIsK(c)).map(c => { const o = meRec(c); return { c, o, s: o ? meScore(c, o.data) : null }; }), done = L.filter(x => x.s && x.s.pct!=null);
+  const avg = done.length ? Math.round(done.reduce((a,x) => a+x.s.pct, 0)/done.length*10)/10 : null, issues = meIssues();
+  return `<div class="lmcard"><div class="tqh"><b>School summary, Term ${ME.term}</b><span class="hint">Grades 1 to 6. Kindergarten is not counted in the school average.</span></div>
+    <div class="table-wrap"><table class="tqtbl"><thead><tr><th>Class</th>${ME_PARTS.map(p => `<th>${p.k}</th>`).join('')}<th>Overall</th><th>On time</th><th>Rating</th><th>Status</th></tr></thead><tbody>
+    ${L.map(x => `<tr><td><b>${x.c}</b></td>${ME_PARTS.map((p, i) => `<td>${x.s && x.s.parts[i].pct!=null ? x.s.parts[i].pct+'%' : x.s && x.o.data.mode!=='CBA' && p.cba ? 'NA' : ''}</td>`).join('')}<td><b>${x.s && x.s.pct!=null ? x.s.pct+'%' : ''}</b></td><td>${x.s && x.s.ontime!=null ? x.s.ontime+'%' : ''}</td><td>${x.s && x.s.band ? esc(x.s.band[1])+(x.s.all?'':' <small class="hint">(provisional)</small>') : ''}</td><td>${x.o ? esc(x.o.status) : '<span class="hint">Not started</span>'}</td></tr>`).join('')}
+    <tr><td><b>School Average</b></td><td colspan="${ME_PARTS.length}"></td><td><b>${avg==null?'':avg+'%'}</b></td><td></td><td>${avg==null?'':esc(meBand(avg)[1])}</td><td></td></tr></tbody></table></div>
+    ${issues.length ? `<p><b>Common issues</b> (critical items not fully met)</p><ul class="hint" style="line-height:1.6">${issues.map(x => `<li><b>${x.n}</b> class${x.n===1?'':'es'}: ${esc(x.t)}</li>`).join('')}</ul>` : ''}</div>`; }
+function meIssues(){ const M = {}; ME_CLASSES.filter(c => !meIsK(c)).forEach(c => { const o = meRec(c); if (!o) return; meScore(c, o.data).crit.forEach(id => { M[id] = (M[id]||0) + 1; }); });
+  return Object.keys(M).map(id => ({ id, n:M[id], t: meItem(id) })).sort((a,b) => b.n - a.n); }
+function meItem(id){ const P = ME_PARTS.concat([ME_KPART]).find(p => p.k===id[0]); return P ? P.items[Number(id.slice(1))-1][0] : id; }
+
+/* ----- the form of one class ----- */
+function meData(){ const o = meRec(ME.cls); if (!ME.cur || ME.cur.cls!==ME.cls || ME.cur.term!==ME.term || ME.cur.tool!==ME.tool){ const d = o ? JSON.parse(JSON.stringify(o.data||{})) : meBlank(ME.cls); ['info','r','rem','ev','ph','fb'].forEach(k => d[k] = d[k] || {}); ['prt','tlog','seat'].forEach(k => d[k] = d[k] || []);
+    const sec = meSec(ME.cls); ME.cur = { cls:ME.cls, term:ME.term, tool:ME.tool, id: o ? o.id : '', ex: o ? o.ex : '', adv: o ? o.adv : (sec && sec.adviser || ''), d, dirty:false }; } return ME.cur; }
+function meForm(cls, ro){ const C = meData(), d = C.d, s = meScore(cls, d), head = USER.role==='head', k = meIsK(cls), o = meRec(cls), dis = ro ? 'disabled' : '';
+  const ppl = (ME.people||[]).filter(p => p.role!=='head'), pick = (f, val) => `<select ${dis} onchange="ME.cur.${f}=this.value;meDirty()"><option value="">Choose the account</option>${ppl.map(p => `<option value="${esc(p.email)}" ${p.email===val?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+  const inp = (f, lab, type) => `<label>${lab}<input ${dis} type="${type||'text'}" value="${esc(d.info[f]||'')}" oninput="ME.cur.d.info['${f}']=this.value;meDirty()"></label>`;
+  const items = meParts(cls).map(P => { const na = P.cba && d.mode!=='CBA', ps = s.parts.find(x => x.k===P.k);
+    return `<div class="lmcard mepart"><div class="tqh"><b>${P.k}. ${esc(P.t.toUpperCase())}</b><span class="mepill">${na ? 'NA (Paper Based)' : ps.pct==null ? 'Not rated' : ps.e+' of '+ps.pos+' · '+ps.pct+'%'}</span></div>
+      ${na ? '<p class="hint">Part D is set to NA because the mode is Paper Based.</p>' : P.items.map((it, i) => { const id = P.k+(i+1), v = d.r[id], low = v!==undefined && v!=='NA' && Number(v) < 2, ph = d.ph[id] || [];
+        return `<div class="meitem ${low?'low':''}"><div class="meq"><span class="meno">${i+1}</span><span>${esc(it[0])}${it[1] ? ' <b class="mecrit" title="Critical item">★</b>' : ''}</span></div>
+          <div class="merate">${['2','1','0','NA'].map(x => `<button ${dis} class="${String(v)===x?'on r'+x:''}" onclick="meRate('${id}','${x}')">${x}</button>`).join('')}</div>
+          ${ro && !d.rem[id] && !d.ev[id] && !ph.length ? '' : `<div class="meextra"><textarea ${dis} class="${low && !String(d.rem[id]||'').trim() ? 'need' : ''}" placeholder="Remarks${low ? ' (needed for a 1 or 0)' : ''}" oninput="ME.cur.d.rem['${id}']=this.value;this.classList.toggle('need',!this.value.trim()&&${low});meDirty()">${esc(d.rem[id]||'')}</textarea>
+          <input ${dis} placeholder="Evidence (what you saw or checked)" value="${esc(d.ev[id]||'')}" oninput="ME.cur.d.ev['${id}']=this.value;meDirty()">
+          <div class="mephs">${ph.map((p, j) => `<span class="meph" data-meph="${esc(p)}">${ro ? '' : `<i onclick="mePhDel('${id}',${j})">×</i>`}</span>`).join('')}${ro ? '' : `<label class="btn small ghost">📷 Add photo<input type="file" accept="image/*" hidden onchange="mePhAdd('${id}',this)"></label>`}</div></div>`}</div>`; }).join('')}</div>`; }).join('');
+  const sumBox = `<div class="lmcard mesum"><div class="tqh"><b>F. SUMMARY</b>${s.all ? '' : '<span class="mepill warn">Provisional, '+(s.n - s.rated)+' item'+(s.n-s.rated===1?'':'s')+' not yet rated</span>'}</div>
+    <div class="table-wrap"><table class="tqtbl"><thead><tr><th>Part</th><th>Points earned</th><th>Possible points</th><th>Percent</th><th>Critical items not fully met</th></tr></thead><tbody>
+    ${s.parts.map(p => `<tr><td>${p.k}. ${esc(p.t)}</td><td>${p.e}</td><td>${p.pos}</td><td>${p.pct==null?'NA':p.pct+'%'}</td><td>${p.crit.map(x => x.slice(1)).join(', ')}</td></tr>`).join('')}
+    <tr><td><b>Overall</b></td><td><b>${s.e}</b></td><td><b>${s.pos}</b></td><td><b>${s.pct==null?'':s.pct+'%'}</b></td><td>${s.crit.length}</td></tr></tbody></table></div>
+    <p class="merating">${s.band ? `Rating: <b>${esc(s.band[1])}</b>${s.all?'':' (provisional)'}. ${esc(s.band[2])}` : 'Rate the items to see the rating.'}${!k && s.ontime!=null ? `<br>On time rate: <b>${s.ontime}%</b> (${s.tlF} of ${s.tlN} subjects followed)` : ''}</p>
+    ${s.missRem.length ? `<p class="hint" style="color:#b91c1c">Write a remark for item${s.missRem.length===1?'':'s'} ${s.missRem.join(', ')} before locking.</p>` : ''}</div>`;
+  const prt = k ? '' : meGrid('prt', 'Test paper printing tracker', [['subj','Subject'],['ex','Exam date','date'],['need','Copies needed','number'],['got','Copies printed','number'],['on','Date and time printed','datetime-local'],['cc','Complete and clear','yn'],['sec','Sealed and secured','yn'],['by','Checked by (initials)']], ro, r => { const x = mePrtReady(r); return x==null ? '' : x ? '<b class="lmc g">Ready</b>' : '<b class="lmc r">Not ready</b>'; });
+  const tlog = k ? '' : meGrid('tlog', 'Schedule and time log', [['dt','Date','date'],['subj','Subject'],['mode','Mode','mode'],['ss','Scheduled start','time'],['se','Scheduled end','time'],['as','Actual start','time'],['ae','Actual end','time'],['n','Takers present','number'],['ord','In posted order','yn']], ro, r => { const x = meFollowed(r); return x==null ? '' : x ? '<b class="lmc g">Followed</b>' : '<b class="lmc r">Not followed</b>'; }, 'A subject is followed when it is taken in the posted order, starts within 5 minutes of schedule, and ends no later than scheduled.');
+  const seat = k ? '' : `<details class="lmcard" ${d.seat.some(x => x && x.n) ? '' : ''}><summary><b>Annex A. Seat plan</b> <span class="hint">30 seats, name, device and signal</span></summary>
+    <div class="meroom"><div class="mefront">FRONT OF THE ROOM</div><div class="meseats">${Array.from({length:30}, (_, i) => { const x = d.seat[i] || {}; return `<div class="meseat"><small>${i+1}</small><input ${dis} placeholder="Name" value="${esc(x.n||'')}" oninput="meSeat(${i},'n',this.value)"><input ${dis} placeholder="Device" value="${esc(x.d||'')}" oninput="meSeat(${i},'d',this.value)"><select ${dis} onchange="meSeat(${i},'s',this.value)"><option value="">Signal</option><option ${x.s==='S'?'selected':''} value="S">S strong</option><option ${x.s==='F'?'selected':''} value="F">F fair</option></select></div>`; }).join('')}</div><div class="medoor">DOOR</div></div>
+    <button class="btn small ghost" onclick="mePrintSeat()">🖨 Print seat plan</button></details>`;
+  const fb = `<div class="lmcard"><div class="tqh"><b>G. FEEDBACK</b></div>${[['str','Strengths observed'],['imp','Areas for improvement'],['act','Agreed action and deadline']].map(([f, l]) => `<label class="mefb">${l}<textarea ${dis} oninput="ME.cur.d.fb['${f}']=this.value;meDirty()">${esc(d.fb[f]||'')}</textarea></label>`).join('')}</div>`;
+  const acts = head ? (ro ? `<button class="btn" onclick="mePrintResult()">🖨 Print result</button><button class="btn ghost" onclick="meUnlock()">🔓 Unlock to correct</button><button class="btn ghost" onclick="meDelete()">🗑 Remove</button>`
+      : `<button class="btn ghost" onclick="meSave(false)">💾 Save draft</button><button class="btn" onclick="meSave(true)">🔒 Save and lock</button><button class="btn ghost" onclick="mePrintResult()">🖨 Print</button>${o ? '<button class="btn ghost" onclick="meDelete()">🗑 Remove</button>' : ''}`)
+    : `<button class="btn" onclick="mePrintResult()">🖨 Print my result</button><button class="btn ghost" onclick="ME.cls=\'\';meDraw()">Back</button>`;
+  return `<div class="meform"><div class="lmcard"><div class="tqh"><b>${esc(cls)} · Term ${ME.term} ${k ? 'Kindergarten monitoring' : 'examination monitoring'}</b><span class="mepill ${o && o.status==='Locked' ? 'lk' : ''}">${o ? (o.status==='Locked' ? '🔒 Locked '+esc(dShort(String(o.lockedOn).slice(0,10))) : '✎ Draft, saved '+esc(dShort(String(o.updated).slice(0,10)))) : 'New, not yet saved'}</span></div>
+    <p class="hint">Rate each item 2 (fully met), 1 (partly met), 0 (not met) or NA. A remark is needed for every 1 or 0. ★ marks a critical item; a 1 or 0 on it needs same day action.</p>
+    <div class="meinfo">${head ? `<label>${k ? 'Teacher' : 'Examiner'} account${pick('ex', C.ex)}</label><label>Adviser account${pick('adv', C.adv)}</label>` : `<label>${k?'Teacher':'Examiner'}<input disabled value="${esc(d.info.exName || mePname(C.ex))}"></label><label>Adviser<input disabled value="${esc(d.info.advName || mePname(C.adv))}"></label>`}
+      ${k ? '' : `<label>Mode<select ${dis} onchange="ME.cur.d.mode=this.value;meDirty(true)"><option ${d.mode!=='CBA'?'selected':''}>Paper Based</option><option ${d.mode==='CBA'?'selected':''}>CBA</option></select></label>`}
+      ${inp('date','Date monitored','date')}${inp('time','Time of visit','time')}${k ? inp('reg','Learners enrolled','number') : inp('reg','Registered takers','number')}${inp('present','Present','number')}${inp('absent','Absent','number')}</div></div>
+    ${items}${prt}${tlog}${seat}${sumBox}${fb}
+    <div class="mebar">${acts}</div></div>`; }
+function meGrid(f, title, cols, ro, end, note){ const L = ME.cur.d[f], dis = ro ? 'disabled' : '';
+  const cell = (r, i, c) => { const [k, , t] = c, v = r[k]||''; if (t==='yn') return `<select ${dis} onchange="meCell('${f}',${i},'${k}',this.value,1)"><option value=""></option><option ${v==='Y'?'selected':''} value="Y">Yes</option><option ${v==='N'?'selected':''} value="N">No</option></select>`;
+    if (t==='mode') return `<select ${dis} onchange="meCell('${f}',${i},'${k}',this.value)"><option ${v!=='CBA'?'selected':''}>Paper</option><option ${v==='CBA'?'selected':''}>CBA</option></select>`;
+    return `<input ${dis} type="${t||'text'}" value="${esc(v)}" ${t ? `onchange="meCell('${f}',${i},'${k}',this.value,1)"` : `oninput="meCell('${f}',${i},'${k}',this.value)"`}>`; };
+  return `<div class="lmcard"><div class="tqh"><b>${title}</b>${ro ? '' : `<button class="btn small ghost" onclick="ME.cur.d['${f}'].push({});meDirty(true)">+ Add subject</button>`}</div>${note ? `<p class="hint">${note}</p>` : ''}
+    <div class="table-wrap"><table class="tqtbl megrid"><thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th>${ro?'':'<th></th>'}</tr></thead><tbody>
+    ${L.map((r, i) => `<tr>${cols.map(c => `<td>${cell(r, i, c)}</td>`).join('')}<td>${end(r)}</td>${ro ? '' : `<td><button class="btn small ghost" onclick="ME.cur.d['${f}'].splice(${i},1);meDirty(true)">×</button></td>`}</tr>`).join('') || `<tr><td colspan="${cols.length+2}" class="hint">No subject yet.${ro ? '' : ' Tap Add subject.'}</td></tr>`}</tbody></table></div></div>`; }
+function meDirty(redraw){ if (ME.cur) ME.cur.dirty = true; if (redraw){ const y = window.scrollY; meDraw(); window.scrollTo(0, y); } else meLive(); }
+function meLive(){ clearTimeout(ME.lt); ME.lt = setTimeout(() => { const y = window.scrollY, a = document.activeElement, sel = a && a.selectionStart; if (a && a.matches && a.matches('textarea,input[type=text],input:not([type])')) return; meDraw(); window.scrollTo(0, y); }, 900); }
+function meRate(id, x){ ME.cur.d.r[id] = x; meDirty(true); }
+function meCell(f, i, k, v, redraw){ ME.cur.d[f][i][k] = v; meDirty(redraw); }
+function meSeat(i, k, v){ const S = ME.cur.d.seat; while (S.length <= i) S.push({}); S[i] = S[i] || {}; S[i][k] = v; ME.cur.dirty = true; }
+async function mePhAdd(id, inp){ const f = inp.files && inp.files[0]; if (!f) return; loading(true, 'Adding the photo...');
+  try{ const url = await lacShrink(f, 1400, 0.82), r = await api('proofUp', { base64:url.split(',')[1], mime:'image/jpeg' }); PQF.cache[r.id] = url; (ME.cur.d.ph[id] = ME.cur.d.ph[id] || []).push(r.id); meDirty(true); toast('Photo added. Save the draft to keep it.'); }
+  catch(e){ toast(e.message || 'The photo could not be added.'); } finally { loading(false); } }
+function mePhDel(id, j){ (ME.cur.d.ph[id]||[]).splice(j, 1); meDirty(true); }
+async function mePhFill(){ for (const el of [...document.querySelectorAll('[data-meph]')]){ const u = await pqfData(el.dataset.meph); if (u){ const im = document.createElement('img'); im.src = u; im.alt = ''; im.onclick = () => { const w = window.open(); if (w) w.document.write('<img src="'+u+'" style="max-width:100%">'); }; el.prepend(im); } } }
+async function meSave(lock){ const C = ME.cur, s = meScore(ME.cls, C.d);
+  if (lock){ if (!C.ex && !C.adv) return toast('Choose the examiner or the adviser account first.'); if (!s.all) return toast('Rate all the items first. '+(s.n - s.rated)+' item'+(s.n-s.rated===1?' is':'s are')+' not yet rated.'); if (s.missRem.length) return toast('Write a remark for item'+(s.missRem.length===1?' ':'s ')+s.missRem.join(', ')+' first.');
+    if (!confirm('Save and lock this result? The examiner and the adviser will be able to see and print it.')) return; }
+  C.d.complete = s.complete; C.d.info.exName = mePname(C.ex) || C.d.info.exName || ''; C.d.info.advName = mePname(C.adv) || C.d.info.advName || ''; C.d.sum = { pct:s.pct, ontime:s.ontime, rating:s.band ? s.band[1] : '' };
+  loading(true, lock ? 'Saving and locking...' : 'Saving the draft...');
+  try{ const r = await api('meSave', { rec:{ id:C.id, tool:ME.tool, term:ME.term, cls:ME.cls, ex:C.ex, adv:C.adv, data:C.d }, lock:!!lock }); ME.recs = r.recs || ME.recs; ME.cur = null; toast(lock ? 'Saved and locked.' : 'Draft saved.'); meDraw(); }
+  catch(e){ handleErr(e); } finally { loading(false); } }
+async function meUnlock(){ const o = meRec(ME.cls); if (!o || !confirm('Unlock this result to correct it? The examiner and the adviser will not see it until you lock it again.')) return;
+  loading(true, 'Unlocking...'); try{ const r = await api('meAct', { id:o.id, act:'unlock' }); ME.recs = r.recs; ME.cur = null; meDraw(); }catch(e){ handleErr(e); } finally { loading(false); } }
+async function meDelete(){ const o = meRec(ME.cls); if (!o || !confirm('Remove the '+o.cls+' entry? It goes to Deleted items, where it can be brought back.')) return;
+  loading(true, 'Removing...'); try{ const r = await api('meAct', { id:o.id, act:'delete' }); ME.recs = r.recs; ME.cur = null; ME.cls = ''; meDraw(); }catch(e){ handleErr(e); } finally { loading(false); } }
+
+/* ----- printing, with the school header and footer ----- */
+async function meWrap(title, sub, body, land){ let K = {}; try{ K = await coverKit(); }catch(e){}
+  const hd = K.header ? `<img class="mep-hd" src="${K.header}" alt="">` : stfPrintHead('', '').replace(/<h2[^]*$/, '');
+  const ft = `<div class="mep-ft">${K.logos ? `<img src="${K.logos}" alt="">` : ''}<span>Baluyan Elementary School<br>Baluyan, Imelda, Zamboanga Sibugay<br>School ID 125592</span></div>`;
+  let st = $('mepStyle'); if (!st){ st = document.createElement('style'); st.id = 'mepStyle'; document.head.appendChild(st); }
+  st.textContent = land ? '@page mepl{size:A4 landscape;margin:8mm} @media print{ #printArea .mep{page:mepl} }' : '@page mepp{size:A4 portrait;margin:8mm} @media print{ #printArea .mep{page:mepp} }';
+  $('printArea').innerHTML = `<div class="stfprint mep"><table class="mep-wrap"><thead><tr><td>${hd}</td></tr></thead><tfoot><tr><td>${ft}</td></tr></tfoot><tbody><tr><td><h2 class="stfp-t">${esc(title)}</h2>${sub ? `<p class="stfp-s">${esc(sub)}</p>` : ''}${body}</td></tr></tbody></table></div>`;
+  setTimeout(() => { if (!window.NO_PRINT) window.print(); }, 500); }
+function meToolBody(cls, d, blank){ const k = meIsK(cls), s = blank ? null : meScore(cls, d), I = (d && d.info) || {}, box = '☐';
+  const v = x => blank ? '' : esc(x==null ? '' : x), cba = d && d.mode==='CBA';
+  const info = `<table class="stfp-info"><tr><td>Grade and section: <b>${blank ? (cls||'') : esc(cls)}</b></td><td>Date monitored: <b>${v(I.date ? fmtLong(I.date) : '')}</b></td><td>Time of visit: <b>${v(I.time)}</b></td></tr>
+    <tr><td>${k?'Teacher':'Examiner'}: <b>${v(I.exName)}</b></td><td>Adviser: <b>${v(I.advName)}</b></td><td>${k ? 'Session: <b>Morning</b>' : 'Mode: '+(blank ? box+' CBA &nbsp; '+box+' Paper Based' : '<b>'+esc(d.mode||'')+'</b>')}</td></tr>
+    <tr><td>${k?'Learners enrolled':'Registered takers'}: <b>${v(I.reg)}</b></td><td>Present: <b>${v(I.present)}</b></td><td>Absent: <b>${v(I.absent)}</b></td></tr></table>
+    <p style="font-size:9pt;margin:4px 0">Rate each item 2 (fully met), 1 (partly met), 0 (not met) or NA. A remark is needed for every 1 or 0. ★ marks a critical item; a 1 or 0 on it needs same day action.</p>`;
+  const parts = meParts(cls).map(P => { const na = !blank && P.cba && !cba;
+    return `<table class="stfp-tbl mep-t"><thead><tr><th colspan="7" class="mep-ph">${P.k}. ${esc(P.t.toUpperCase())}${P.cba ? ' (set to NA when the mode is Paper Based)' : ''}</th></tr><tr><th style="width:4%">No.</th><th>Indicator</th><th class="c" style="width:4%">2</th><th class="c" style="width:4%">1</th><th class="c" style="width:4%">0</th><th class="c" style="width:4%">NA</th><th style="width:30%">Remarks and evidence</th></tr></thead><tbody>
+      ${P.items.map((it, i) => { const id = P.k+(i+1), r = na ? 'NA' : blank ? '' : String(d.r[id]===undefined ? '' : d.r[id]), rem = blank ? '' : [d.rem[id], d.ev[id] ? 'Evidence: '+d.ev[id] : ''].filter(Boolean).map(esc).join('<br>');
+        return `<tr><td class="c">${i+1}</td><td>${esc(it[0])}${it[1] ? ' ★' : ''}</td>${['2','1','0','NA'].map(x => `<td class="c">${blank ? box : r===x ? '✔' : ''}</td>`).join('')}<td>${rem}</td></tr>`; }).join('')}</tbody></table>`; }).join('');
+  const prt = k ? '' : `<table class="stfp-tbl mep-t"><thead><tr><th colspan="9" class="mep-ph">TEST PAPER PRINTING TRACKER</th></tr><tr><th>Subject</th><th>Exam date</th><th>Copies needed</th><th>Copies printed</th><th>Date and time printed</th><th>Complete and clear (Y/N)</th><th>Sealed and secured (Y/N)</th><th>Checked by</th><th>Status</th></tr></thead><tbody>
+    ${(blank ? Array(8).fill({}) : (d.prt.length ? d.prt : [{}])).map(r => `<tr><td>${v(r.subj)}&nbsp;</td><td>${v(r.ex ? dShort(r.ex) : '')}</td><td>${v(r.need)}</td><td>${v(r.got)}</td><td>${v(r.on ? dShort(String(r.on).slice(0,10))+' '+String(r.on).slice(11,16) : '')}</td><td>${v(r.cc)}</td><td>${v(r.sec)}</td><td>${v(r.by)}</td><td>${blank ? '' : mePrtReady(r)==null ? '' : mePrtReady(r) ? 'Ready' : 'Not ready'}</td></tr>`).join('')}</tbody></table>
+    <p style="font-size:8.5pt;margin:2px 0 6px">A row is Ready when copies printed are at least the copies needed, complete and clear is Y, sealed is Y, and the papers were printed before the exam date.</p>`;
+  const tlog = k ? '' : `<table class="stfp-tbl mep-t"><thead><tr><th colspan="9" class="mep-ph">SCHEDULE AND TIME LOG</th></tr><tr><th>Date</th><th>Subject</th><th>Mode</th><th>Scheduled start and end</th><th>Actual start</th><th>Actual end</th><th>Takers present</th><th>In posted order</th><th>Followed (Y/N)</th></tr></thead><tbody>
+    ${(blank ? Array(8).fill({}) : (d.tlog.length ? d.tlog : [{}])).map(r => `<tr><td>${v(r.dt ? dShort(r.dt) : '')}&nbsp;</td><td>${v(r.subj)}</td><td>${v(r.subj ? r.mode||'Paper' : '')}</td><td>${v(r.ss ? r.ss+' to '+(r.se||'') : '')}</td><td>${v(r.as)}</td><td>${v(r.ae)}</td><td>${v(r.n)}</td><td>${v(r.ord)}</td><td>${blank ? '' : meFollowed(r)==null ? '' : meFollowed(r) ? 'Y' : 'N'}</td></tr>`).join('')}</tbody></table>
+    <p style="font-size:8.5pt;margin:2px 0 6px">A subject is Followed when it is taken in the posted order, starts within 5 minutes of schedule, and ends no later than scheduled. On time rate = subjects followed ÷ subjects monitored.${blank ? ' On time rate: ________' : s.ontime!=null ? ' On time rate: <b>'+s.ontime+'%</b>' : ''}</p>`;
+  const sum = `<table class="stfp-tbl mep-t mep-keep"><thead><tr><th colspan="5" class="mep-ph">F. SUMMARY${!blank && !s.all ? ' (PROVISIONAL)' : ''}</th></tr><tr><th>Part</th><th>Points earned</th><th>Possible points</th><th>Percent</th><th>Critical items not fully met</th></tr></thead><tbody>
+    ${(blank ? meParts(cls).map(P => ({ k:P.k, t:P.t })) : s.parts).map(p => `<tr><td>${p.k}. ${esc(p.t)}</td><td class="c">${blank ? '' : p.e}</td><td class="c">${blank ? '' : p.pos}</td><td class="c">${blank ? '' : p.pct==null ? 'NA' : p.pct+'%'}</td><td>${blank ? '' : p.crit.map(x => x.slice(1)).join(', ')}</td></tr>`).join('')}
+    <tr><td><b>Overall</b></td><td class="c"><b>${blank ? '' : s.e}</b></td><td class="c"><b>${blank ? '' : s.pos}</b></td><td class="c"><b>${blank ? '' : s.pct==null ? '' : s.pct+'%'}</b></td><td>${blank ? '' : s.crit.length}</td></tr></tbody></table>
+    <p style="font-size:8.5pt;margin:2px 0 6px">Possible points = rated items that are not NA, times 2. ${blank ? 'Rating: ' : 'Rating: <b>'+(s.band ? esc(s.band[1])+'</b>. '+esc(s.band[2]) : '</b>')+' '}${blank ? ME_BANDS.map(b => box+' '+b[1]+' ('+(b[0] ? b[0]+(b[0]===90 ? ' to 100' : ' to '+(ME_BANDS[ME_BANDS.indexOf(b)-1][0]-1)) : 'below 50')+')').join(' &nbsp; ') : ''}</p>`;
+  const fbk = `<table class="stfp-tbl mep-t mep-keep"><thead><tr><th colspan="2" class="mep-ph">G. FEEDBACK</th></tr></thead><tbody>${[['str','Strengths observed'],['imp','Areas for improvement'],['act','Agreed action and deadline']].map(([f, l]) => `<tr><td style="width:24%"><b>${l}</b></td><td style="height:${blank?'16mm':'auto'}">${blank ? '' : esc((d.fb||{})[f]||'').replace(/\n/g,'<br>')}</td></tr>`).join('')}</tbody></table>`;
+  const sig = `<div class="mep-sig">${[[k?'Teacher':'Examiner', I.exName], ['Adviser', I.advName], ['Monitored by', ME_HEAD, 'School Head']].map(([l, n, r]) => `<div><small>${l}:</small><b>${esc(String(blank && l!=='Monitored by' ? '' : n||'').toUpperCase()) || '&nbsp;'}</b><small>${r || 'Signature over Printed Name'}</small></div>`).join('')}</div>`;
+  return info + parts + prt + tlog + sum + fbk + sig; }
+async function mePrintResult(){ const C = meData(), cls = ME.cls, d = JSON.parse(JSON.stringify(C.d)); d.info.exName = d.info.exName || mePname(C.ex); d.info.advName = d.info.advName || mePname(C.adv);
+  const o = meRec(cls), locked = o && o.status==='Locked', pics = [];
+  Object.keys(d.ph||{}).forEach(id => (d.ph[id]||[]).forEach(p => pics.push({ id, p })));
+  let photos = ''; if (pics.length){ loading(true, 'Getting the photos...'); const L = []; for (const x of pics){ const u = await pqfData(x.p); if (u) L.push(`<figure><img src="${u}" alt=""><figcaption>Item ${x.id}</figcaption></figure>`); } loading(false); if (L.length) photos = `<div class="mep-pics"><p class="mep-ph" style="font-weight:700;padding:3px 6px">EVIDENCE PHOTOS</p>${L.join('')}</div>`; }
+  meWrap((meIsK(cls) ? 'Kindergarten Monitoring Tool on Examination Days' : 'Term Examination Monitoring Tool')+' · Result', 'Term '+ME.term+(locked ? '' : ' · Draft, not yet locked')+' · '+cls, meToolBody(cls, d, false) + photos + `<p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}.</p>`); }
+function meEmptyAsk(){ stfModal(`<h3>Print the empty tool</h3><p class="hint">For writing by hand during the visit.</p><div class="head-actions" style="flex-wrap:wrap"><button class="btn" onclick="closeModal();mePrintEmpty('')">Grades 1 to 6</button><button class="btn ghost" onclick="closeModal();mePrintEmpty('Kindergarten')">Kindergarten</button><button class="btn ghost" onclick="closeModal();mePrintSeat(true)">Seat plan only</button></div>`); }
+function mePrintEmpty(cls){ const body = meToolBody(cls, null, true) + (cls ? '' : '<div style="break-before:page">'+meSeatHtml(null)+'</div>');
+  meWrap(cls ? 'Kindergarten Monitoring Tool on Examination Days' : 'Term Examination Monitoring Tool', 'Term '+ME.term+' · '+(cls ? 'Kindergarten does not take the term examination. This tool checks the class on examination days.' : 'Computer Based Assessment (CBA) and Paper Based'), body); }
+function meSeatHtml(d){ const S = (d && d.seat) || [];
+  return `<p class="mep-ph" style="font-weight:700;padding:3px 6px;margin:6px 0">ANNEX A. SEAT PLAN${d ? ' · '+esc(ME.cls) : ''}</p><p style="font-size:9pt;margin:2px 0">Grade and section: ${d ? '<b>'+esc(ME.cls)+'</b>' : '______________'} &nbsp; Date: ${d && d.info.date ? '<b>'+esc(fmtLong(d.info.date))+'</b>' : '______________'} &nbsp; Mode: ${d ? '<b>'+esc(d.mode||'')+'</b>' : '☐ CBA ☐ Paper Based'} &nbsp; Signal: S strong, F fair</p>
+    <div class="mep-front">FRONT OF THE ROOM</div><div class="mep-seats">${Array.from({length:30}, (_, i) => { const x = S[i] || {}; return `<div><small>${i+1}</small><span>Name: <b>${esc(x.n||'')}</b></span><span>Device: <b>${esc(x.d||'')}</b></span><span>Signal: <b>${esc(x.s||'')}</b></span></div>`; }).join('')}</div><div class="mep-door">DOOR</div>`; }
+function mePrintSeat(blank){ meWrap('Seat Plan', 'Term '+ME.term+' Examination', meSeatHtml(blank ? null : ME.cur && ME.cur.d)); }
+function mePrintSchool(){ const L = ME_CLASSES.filter(c => !meIsK(c)).map(c => { const o = meRec(c); return { c, o, s: o ? meScore(c, o.data) : null }; }), done = L.filter(x => x.s && x.s.pct!=null);
+  const avg = done.length ? Math.round(done.reduce((a,x) => a+x.s.pct, 0)/done.length*10)/10 : null, on = L.filter(x => x.s && x.s.ontime!=null), avgOn = on.length ? Math.round(on.reduce((a,x) => a+x.s.ontime, 0)/on.length*10)/10 : null, issues = meIssues(), ko = meRec('Kindergarten'), ks = ko ? meScore('Kindergarten', ko.data) : null;
+  const body = `<table class="stfp-tbl mep-t"><thead><tr><th>Class</th>${ME_PARTS.map(p => `<th class="c">${p.k} %</th>`).join('')}<th class="c">Overall %</th><th class="c">On time %</th><th>Rating</th></tr></thead><tbody>
+    ${L.map(x => `<tr><td><b>${x.c}</b></td>${ME_PARTS.map((p, i) => `<td class="c">${x.s ? (x.s.parts[i].pct!=null ? x.s.parts[i].pct : (p.cba && x.o.data.mode!=='CBA' ? 'NA' : '')) : ''}</td>`).join('')}<td class="c"><b>${x.s && x.s.pct!=null ? x.s.pct : ''}</b></td><td class="c">${x.s && x.s.ontime!=null ? x.s.ontime : ''}</td><td>${x.s && x.s.band ? esc(x.s.band[1])+(x.s.all ? '' : ' (provisional)') : x.o ? '' : 'Not yet monitored'}</td></tr>`).join('')}
+    <tr><td><b>School Average</b></td>${ME_PARTS.map((p, i) => { const V = L.filter(x => x.s && x.s.parts[i].pct!=null); return `<td class="c">${V.length ? Math.round(V.reduce((a,x) => a+x.s.parts[i].pct, 0)/V.length*10)/10 : ''}</td>`; }).join('')}<td class="c"><b>${avg==null?'':avg}</b></td><td class="c">${avgOn==null?'':avgOn}</td><td><b>${avg==null?'':esc(meBand(avg)[1])}</b></td></tr></tbody></table>
+    ${ks ? `<p style="font-size:9pt">Kindergarten (not counted in the school average): <b>${ks.pct==null?'':ks.pct+'%'}</b>${ks.band ? ', '+esc(ks.band[1]) : ''}.</p>` : ''}
+    <table class="stfp-tbl mep-t"><thead><tr><th colspan="5" class="mep-ph">COMMON ISSUES AND SCHOOL LEVEL ACTIONS</th></tr><tr><th style="width:36%">Issue</th><th class="c" style="width:9%">Classes affected</th><th>Action</th><th style="width:15%">Person responsible</th><th style="width:12%">Target date</th></tr></thead><tbody>
+    ${(issues.length ? issues : []).map(x => `<tr><td>${esc(x.t)}</td><td class="c">${x.n}</td><td></td><td></td><td></td></tr>`).join('')}${Array(Math.max(2, 5 - issues.length)).fill('<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
+    <p style="font-size:8.5pt">Rating: 90 to 100 Fully Compliant; 75 to 89 Substantially Compliant; 50 to 74 Partially Compliant; below 50 Needs Immediate Assistance.</p>
+    <div class="mep-sig" style="grid-template-columns:1fr 1fr"><div></div><div><small>Prepared by:</small><b>${ME_HEAD}</b><small>School Head</small></div></div><p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}.</p>`;
+  meWrap('Annex B. School Summary of Term Examination Monitoring', 'Term '+ME.term+' · Grades 1 to 6', body, true); }
 
 /* ===== Wellness leave balance of each personnel, this fiscal year ===== */
 function wellTable(){ if (!STF.data || !STF.data.requests) return ''; const staff = USER.role==='head' || USER.role==='admin', fy = todayPH().slice(0,4), all = stfWellDays();
