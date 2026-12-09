@@ -1435,6 +1435,7 @@ body.ntklocked{overflow:hidden}
 .mep-st{font-size:7.5pt;color:#444}.mep-colwrap{break-before:page;page-break-before:always}.mep-col{display:grid;gap:2mm}.mep-col figure{margin:0;break-inside:avoid}.mep-col img{width:100%;object-fit:cover;border:1px solid #999;display:block}.mep-col figcaption{font-size:7.5pt;text-align:center}
 
 .mwglist{display:grid;gap:6px;max-height:46vh;overflow:auto;margin-top:8px}.mwgrow{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px;cursor:pointer}.mwgrow span{display:grid;gap:2px}.mwgrow small{color:#64748b}.mwgrow.dim{opacity:.55}
+.dfmwrap{max-height:44vh;overflow:auto;margin-top:8px}.dfmnew{color:#15803d}.dfmskip td{opacity:.6}
 /* 10.8 M&E Tools */
 .mecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
 .mecard{display:grid;gap:2px;text-align:left;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;cursor:pointer;font:inherit}
@@ -2187,8 +2188,8 @@ body.ntklocked{overflow:hidden}
 
 <script>
 /* Version information. Update CURRENT each time a new version is released. */
-const MIN_SERVER = '10.9'; // oldest Code.gs this page works with
-const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'10.9', date:'December 1, 2026' } };
+const MIN_SERVER = '11.0'; // oldest Code.gs this page works with
+const VERSION = { first:{ no:'1.0', date:'September 27, 2026' }, current:{ no:'11.0', date:'December 9, 2026' } };
 function verLine(server){
   const old = server && (server.indexOf('older') > -1 || parseFloat(server) < parseFloat(MIN_SERVER));
   const s = server ? ' Server '+server+('.') : '';
@@ -9450,7 +9451,7 @@ function stfDay(email, date){
     if (!early){ if (L.amOut && stfMin(L.amOut) < stfMin(H.amOut)) o.under += stfMin(H.amOut) - stfMin(L.amOut); if (L.pmOut && stfMin(L.pmOut) < stfMin(H.pmOut) && date < today) o.under += stfMin(H.pmOut) - stfMin(L.pmOut); }
     o.tardy = o.late > 0;
   }
-  if (L && L.status){ o.label = L.status; o.cls = /Absent/.test(L.status) ? 'bad' : /leave|travel|business|time/i.test(L.status) ? 'exc' : /No classes/.test(L.status) ? 'off' : 'ok'; return o; }
+  if (L && L.status && !(L.status==='Absent' && times && L._ed)){ o.label = L.status; o.cls = /Absent/.test(L.status) ? 'bad' : /leave|travel|business|time/i.test(L.status) ? 'exc' : /No classes/.test(L.status) ? 'off' : 'ok'; return o; }
   if (calHoliday(date)){ o.label = 'No classes'; o.cls = 'off'; return o; }
   const full = R.find(q => ['LEAVE','TRAVEL','WELLNESS'].indexOf(q.type) > -1);
   if (full){ o.label = full.type==='LEAVE' ? 'On leave'+(full.details&&full.details.leaveType?' ('+full.details.leaveType.replace(/ Leave$/,'')+')':'') : full.type==='TRAVEL' ? 'Official travel' : 'Wellness leave'; o.cls = 'exc'; return o; }
@@ -9742,7 +9743,7 @@ function stfToday(){ if (stfHead()) setTimeout(faceRun, 800);
     if (stfHead()) html += `<div class="fcbar" id="faceBar">${faceBarTxt()}</div>`;
     html += `<div class="attoday" style="margin-top:12px"><div><small>${past ? esc(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dow(today)]) : 'Today'}</small><b>${esc(dShort(today))}</b></div>${tip('ok',pin.length,'in school',pin)}${tip('tdy',late.length,'late',late)}${tip('exc',outs.length,'on leave or outside',outs)}${tip('wait',wait.length,'not yet in',wait)}${abs.length?tip('bad',abs.length,'absent',abs):''}</div>
     <div class="table-wrap"><table class="stft-table"><thead><tr><th>Name</th>${STF_SLOTS.map(s=>`<th>${s[1]}</th>`).join('')}<th>Status</th>${stfHead()?'<th></th>':''}</tr></thead><tbody>
-    ${rows.map(r => `<tr><td><b>${esc(r.p.name)}</b><small>${esc(r.p.position||(r.p.role==='admin'?'Administrative Officer':'Teacher'))}</small></td>${STF_SLOTS.map(s=>`<td>${stfTimeCell(Object.assign({ email:r.p.email, date:today }, r.L), s[0], '<span class="hint">·</span>')}</td>`).join('')}<td>${stfChip(r.o)}${stfConf(r.p.email, today)?`<small class="${stfConf(r.p.email, today).ok?'ok':'bad'}">${stfConf(r.p.email, today).ok?'\u2714 Times confirmed':'\u26A0 Says the times are not correct'}</small>`:''}${r.o.req&&r.o.req.length?r.o.req.map(q=>`<small>${esc(REQ_LABEL[q.type])}</small>`).join(''):''}</td>${stfHead()?`<td><button class="linkbtn" onclick="stfMarkOpen('${r.p.email}','${today}')">Mark or correct</button></td>`:''}</tr>`).join('') || `<tr><td colspan="7" class="empty">No personnel accounts yet.</td></tr>`}
+    ${rows.map(r => `<tr><td><b>${esc(r.p.name)}</b><small>${esc(r.p.position||(r.p.role==='admin'?'Administrative Officer':'Teacher'))}</small></td>${STF_SLOTS.map(s=>`<td>${stfTimeCell(Object.assign({ email:r.p.email, date:today }, r.L), s[0], '<span class="hint">·</span>')}</td>`).join('')}<td>${stfChip(r.o)}${stfConf(r.p.email, today)?`<small class="${stfConf(r.p.email, today).ok?'ok':'bad'}">${stfConf(r.p.email, today).ok?'\u2714 Times confirmed':'\u26A0 Says the times are not correct'}</small>`:''}${r.o.req&&r.o.req.length?r.o.req.map(q=>`<small>${esc(REQ_LABEL[q.type])}</small>`).join(''):''}</td>${stfHead()?`<td><button class="linkbtn" onclick="stfMarkOpen('${r.p.email}','${today}')">Mark or correct</button>${r.p.email===USER.email?'<br><button class="linkbtn" onclick="dfmOpen()">⏱ Fill my time</button>':''}</td>`:''}</tr>`).join('') || `<tr><td colspan="7" class="empty">No personnel accounts yet.</td></tr>`}
     </tbody></table></div>
     ${stfHead()?`<div class="abtns small" style="margin-top:10px"><button class="abtn" onclick="stfRemindOpen()"><span class="abico">\u23F0</span><b>Reminders 30 minutes before</b><small>${(D.remind||{}).on?'On: TALA notice and email to each teacher':'Off. Tap to turn on.'}</small></button>
       <button class="abtn" onclick="stfGcMsg()"><span class="abico">\u{1F4AC}</span><b>Message for the group chat</b><small>Ready to copy and paste, with who is not yet in</small></button><button class="abtn" onclick="stfHoursOpen()"><span class="abico">⚙</span><b>Hours of work and wellness leave</b><small>Teachers ${esc(time12(D.hours.amIn))} to ${esc(time12(D.hours.pmOut))}. School Head and AO ${esc(time12((D.office||STF_OFFICE).amIn))} to ${esc(time12((D.office||STF_OFFICE).pmOut))}. Wellness leave: ${stfWellDays()} days a year.</small></button></div>`:''}`;
@@ -11976,7 +11977,7 @@ function dtrDraw(){
   const top = `<div class="dtrbar">${pick}<select onchange="DTR.month=this.value;stfDtr()">${dtrMonths().map(m => `<option value="${m}" ${m===DTR.month?'selected':''}>${esc(monthName(m))}</option>`).join('')}</select>
     ${head && L ? `<button class="btn ${L.set.edit?'':'ghost'} small" onclick="${L.set.edit?'dtrEditSwitch(false)':'dtrEditOpen()'}">${L.set.edit?'✎ Editing is open until '+esc(dTime(L.set.until))+'. Close now':'\u{1F512} Editing is closed. Open it until a day and time'}</button><button class="btn ghost small" onclick="dtrSetOpen()">⚙ DTR settings</button>` : ''}</div>
     ${head && L ? `<p class="hint">${L.people.filter(p => p.lockedOn).length} of ${L.people.length} DTRs are final and locked for ${esc(monthName(DTR.month))}.</p>` : ''}
-    ${dtrReqBar(null, L, (head || ao))}${head && L ? '<div class="bdx-acts" style="margin:4px 0"><button class="btn ghost small" onclick="winSetOpen()">⏰ Time in and out windows</button></div>' : ''}
+    ${dtrReqBar(null, L, (head || ao))}${head && L ? '<div class="bdx-acts" style="margin:4px 0"><button class="btn small" onclick="dfmOpen()">⏱ Fill my time</button><button class="btn ghost small" onclick="winSetOpen()">⏰ Time in and out windows</button></div>' : ''}
     ${ao && L ? `<p class="hint">You can open, view, and print only the DTRs that the personnel locked as final. ${L.people.filter(p => p.lockedOn).length} of ${L.people.length} are final.</p>` : ''}`;
   if (!D){ el.innerHTML = top + (!head && !ao ? `<div class="derbar mine"><button class="btn small" onclick="dtrReqOpen({})">✋ Request to edit my DTR</button></div>` : '') + `<div class="empty">${esc(DTR.err || 'No DTR to show.')}</div>`; return; }
   const edits = Object.keys(D.edits||{}).length, ver = DTR.ver, tabs = [['final','Final (with the edits)'],['edit','Edited parts'+(edits?' ('+edits+')':'')],['orig','Original (TALA, with photos)']];
@@ -12669,6 +12670,29 @@ function derPrint(){ const R = derTally(), per = DERP==='sy' ? 'School year to d
     ${R.map((r, i) => `<tr><td>${i+1}</td><td>${esc(String(r.name).toUpperCase())}</td><td>${r.req}</td><td>${r.ok}</td><td>${r.no}</td><td>${r.wait}</td><td>${r.grant}</td><td>${r.edits}</td></tr>`).join('')}</tbody></table>
     <p style="font-size:9.5pt">Ranked from the fewest requests and edits. Edits counted are those made by the personnel on their own DTR.</p>${sigBlock([{ label:'', name:'', role:'' }, { label:'Prepared by:', name:USER.name, role:USER.role==='head'?'School Head':'Administrative Officer' }])}<p class="stfp-foot">Generated by TALA on ${esc(fmtLong(todayPH()))}.</p></div></div>`; setTimeout(() => window.print(), 250); }
 // The School Head sets the open times
+/* ===== 11.0: the School Head fills his own time in and out for the school days he was in school ===== */
+const DFM = { from:'', to:'', fix:true, why:'In school. Time filled by the School Head.', days:null, pick:{}, H:null };
+function dfmOpen(){ if (USER.role!=='head') return; const t = todayPH(); DFM.from = DFM.from || t.slice(0,8)+'01'; DFM.to = t; DFM.days = null; dfmDraw(); dfmLoad(); }
+async function dfmLoad(){ DFM.days = null; dfmDraw();
+  try{ const r = await api('dtrFillMe', { from:DFM.from, to:DFM.to, fixLate:DFM.fix }); DFM.H = r.hours; DFM.days = r.days; DFM.pick = {}; r.days.forEach(d => { if (!d.skip && Object.keys(d.fill).length) DFM.pick[d.date] = true; }); }
+  catch(e){ DFM.days = []; toast(friendly(e.message)); } dfmDraw(); }
+function dfmDraw(){ const D = DFM.days, H = DFM.H || {}, P = ['amIn','amOut','pmIn','pmOut'], n = D ? D.filter(d => DFM.pick[d.date] && !d.skip && Object.keys(d.fill).length).length : 0;
+  const cell = (d, k) => d.fill[k] ? `<b class="dfmnew">${esc(time12(d.fill[k]))}</b>${d.cur[k] ? `<small class="hint"><s>${esc(time12(d.cur[k]))}</s></small>` : ''}` : d.cur[k] ? esc(time12(d.cur[k])) : '<span class="hint">·</span>';
+  stfModal(`<h3>⏱ Fill my time</h3><p class="sub">For the School Head only. TALA fills your time in and out for the school days you were in school, using your office hours${H.amIn ? ' ('+esc(time12(H.amIn))+' to '+esc(time12(H.amOut))+', '+esc(time12(H.pmIn))+' to '+esc(time12(H.pmOut))+')' : ''}, so you are not late nor under time. If you opened TALA earlier than your time in, or later than your time out, that time is used. Your real taps that are on time are kept.</p>
+    <p class="hint">Weekends, no classes days, the days you are away in the school calendar, approved leaves and locked months are skipped. Each filled time is saved in your DTR as edited, with the original kept.</p>
+    <div class="row2" style="gap:8px"><label class="field">From<input type="date" value="${esc(DFM.from)}" max="${todayPH()}" onchange="DFM.from=this.value;dfmLoad()"></label><label class="field">To<input type="date" value="${esc(DFM.to)}" max="${todayPH()}" onchange="DFM.to=this.value;dfmLoad()"></label></div>
+    <label class="check" style="margin:6px 0"><input type="checkbox" ${DFM.fix?'checked':''} onchange="DFM.fix=this.checked;dfmLoad()"> Also correct the times that are late or under time</label>
+    <label class="field">Reason saved with each time<input value="${esc(DFM.why)}" oninput="DFM.why=this.value"></label>
+    ${!D ? '<div class="pirload"><div class="pirdots"><i></i><i></i><i></i></div><b>Checking your days</b></div>' : `<div class="table-wrap dfmwrap"><table class="tqtbl"><thead><tr><th></th><th>Date</th><th>AM in</th><th>AM out</th><th>PM in</th><th>PM out</th><th>TALA activity</th></tr></thead><tbody>
+      ${D.map(d => { const has = Object.keys(d.fill).length; return `<tr class="${d.skip ? 'dfmskip' : ''}"><td>${d.skip || !has ? '' : `<input type="checkbox" ${DFM.pick[d.date] ? 'checked' : ''} onchange="DFM.pick['${d.date}']=this.checked;dfmDraw()">`}</td><td><b>${esc(dShort(d.date))}</b><small class="hint">${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow(d.date)])}</small></td>
+        ${d.skip ? `<td colspan="4" class="hint">${esc(d.skip)}</td>` : P.map(k => `<td>${cell(d, k)}</td>`).join('')}<td class="hint">${d.act ? esc(time12(d.act.f))+' to '+esc(time12(d.act.l)) : 'None'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="hint">No school days in these dates.</td></tr>'}</tbody></table></div>
+      <p class="hint">Bold times are the ones TALA will fill. Crossed out times are your real taps that will be corrected.</p>`}
+    <div class="head-actions" style="margin-top:10px"><button class="btn" ${n ? '' : 'disabled'} onclick="dfmApply()">Fill ${n} day${n===1?'':'s'}</button><button class="btn ghost" onclick="closeModal('stfModal')">Cancel</button></div>`); }
+async function dfmApply(){ const days = Object.keys(DFM.pick).filter(d => DFM.pick[d]); if (!days.length) return; if (!DFM.why.trim()) return toast('Write the reason.');
+  loading(true, 'Filling your time...');
+  try{ const r = await api('dtrFillMe', { from:DFM.from, to:DFM.to, fixLate:DFM.fix, why:DFM.why, apply:true, days }); closeModal('stfModal'); toast(r.filled ? r.filled+' time'+(r.filled===1?' was':'s were')+' filled in your DTR.' : 'Nothing to fill.');
+    try{ await stfLoad(true); }catch(e){} try{ if (STF.tab==='dtr') stfDtr(); else stfDraw(); }catch(e){} }
+  catch(e){ handleErr(e); } finally { loading(false); } }
 function winSetOpen(){ const c = (STF.data||{}).winCfg || { on:true, amInOpen:'05:00', amInClose:'08:00', midClose:'13:00', pmOutClose:'23:59' };
   stfModal(`<h3>⏰ Time in and Time out windows</h3><p class="sub">Each tap is open only at its time. PM out opens at the end of the school hours, or at the approved early out time. A missed tap needs a Request to edit the DTR.</p>
     <label class="check"><input type="checkbox" id="wsOn" ${c.on?'checked':''}>Use the windows</label>
